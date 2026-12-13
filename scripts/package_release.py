@@ -3,9 +3,9 @@
 """
 3-Edition Release Packager for SubForge FA.
 Builds completely self-contained, drop-in agent skill archives inside `dist/`:
-  1. Edition 1 (Lite):     subforge-fa-v<v>-lite.zip     & persian-subtitle-lite-v<v>.skill
-  2. Edition 2 (Standard): subforge-fa-v<v>-standard.zip & persian-subtitle-standard-v<v>.skill
-  3. Edition 3 (Ultimate): subforge-fa-v<v>-ultimate.zip & persian-subtitle-ultimate-v<v>.skill
+  1. Edition 1 (Classic): SubForge-FA-v<v>-Classic.zip & subforge-fa-classic-v<v>.skill
+  2. Edition 2 (Studio):  SubForge-FA-v<v>-Studio.zip  & subforge-fa-studio-v<v>.skill
+  3. Edition 3 (Cinema):  SubForge-FA-v<v>-Cinema.zip  & subforge-fa-cinema-v<v>.skill
   4. SHA256SUMS.txt covering all 6 archives.
 """
 from __future__ import annotations
@@ -38,32 +38,39 @@ def _write_archive_pair(
                 zf.write(src, arcname)
 
 
+def _clean_stale_archives(dist_dir: Path) -> None:
+    for pattern in ("*.zip", "*.skill", "SHA256SUMS.txt"):
+        for stale in dist_dir.glob(pattern):
+            stale.unlink(missing_ok=True)
+
+
 def build_release_archives(repo_root: Path, version: str = "1.0.0") -> list[Path]:
     dist_dir = repo_root / "dist"
     dist_dir.mkdir(parents=True, exist_ok=True)
+    _clean_stale_archives(dist_dir)
 
     canon_skill = repo_root / "skills" / "persian-subtitle-translator"
     canon_scripts = canon_skill / "scripts"
     canon_refs = canon_skill / "references"
 
-    # 1. Edition 1: Lite (Pure Python stdlib)
-    lite_root = repo_root / "editions" / "lite"
-    lite_skill_dir = lite_root / "persian-subtitle-lite"
-    lite_files: list[tuple[Path, str]] = [
-        (lite_skill_dir / "SKILL.md", "persian-subtitle-lite/SKILL.md"),
-        (lite_root / "README.md", "persian-subtitle-lite/README.md"),
-        (lite_root / "README.fa.md", "persian-subtitle-lite/README.fa.md"),
+    # 1. Edition 1: Classic (Pure Python stdlib)
+    classic_root = repo_root / "editions" / "classic"
+    classic_skill_dir = classic_root / "subforge-fa-classic"
+    classic_files: list[tuple[Path, str]] = [
+        (classic_skill_dir / "SKILL.md", "subforge-fa-classic/SKILL.md"),
+        (classic_root / "README.md", "subforge-fa-classic/README.md"),
+        (classic_root / "README.fa.md", "subforge-fa-classic/README.fa.md"),
     ]
-    for py_f in sorted((lite_skill_dir / "scripts").glob("*.py")):
-        lite_files.append((py_f, f"persian-subtitle-lite/scripts/{py_f.name}"))
+    for py_f in sorted((classic_skill_dir / "scripts").glob("*.py")):
+        classic_files.append((py_f, f"subforge-fa-classic/scripts/{py_f.name}"))
 
-    lite_zip = dist_dir / f"subforge-fa-v{version}-lite.zip"
-    lite_skill = dist_dir / f"persian-subtitle-lite-v{version}.skill"
-    _write_archive_pair(lite_files, lite_zip, lite_skill)
+    classic_zip = dist_dir / f"SubForge-FA-v{version}-Classic.zip"
+    classic_skill = dist_dir / f"subforge-fa-classic-v{version}.skill"
+    _write_archive_pair(classic_files, classic_zip, classic_skill)
 
-    # 2. Edition 2: Standard (Subtitle-only studio — excludes sync_audio.py & subforge_cli.py)
-    std_root = repo_root / "editions" / "standard"
-    std_scripts_allow = {
+    # 2. Edition 2: Studio (Subtitle-only studio — excludes sync_audio.py & subforge_cli.py)
+    studio_root = repo_root / "editions" / "studio"
+    studio_scripts_allow = {
         "__init__.py",
         "srt_utils.py",
         "prepare_workpack.py",
@@ -73,43 +80,43 @@ def build_release_archives(repo_root: Path, version: str = "1.0.0") -> list[Path
         "repair_subtitle.py",
         "batch_series.py",
     }
-    std_files: list[tuple[Path, str]] = [
-        (std_root / "SKILL.md", "persian-subtitle-standard/SKILL.md"),
-        (std_root / "README.md", "persian-subtitle-standard/README.md"),
-        (std_root / "README.fa.md", "persian-subtitle-standard/README.fa.md"),
-        (std_root / "requirements.txt", "persian-subtitle-standard/requirements.txt"),
-        (std_root / "standard_cli.py", "persian-subtitle-standard/scripts/standard_cli.py"),
+    studio_files: list[tuple[Path, str]] = [
+        (studio_root / "SKILL.md", "subforge-fa-studio/SKILL.md"),
+        (studio_root / "README.md", "subforge-fa-studio/README.md"),
+        (studio_root / "README.fa.md", "subforge-fa-studio/README.fa.md"),
+        (studio_root / "requirements.txt", "subforge-fa-studio/requirements.txt"),
+        (studio_root / "studio_cli.py", "subforge-fa-studio/scripts/studio_cli.py"),
     ]
     for ref_f in sorted(canon_refs.glob("*")):
         if ref_f.is_file():
-            std_files.append((ref_f, f"persian-subtitle-standard/references/{ref_f.name}"))
-    for s_name in sorted(std_scripts_allow):
-        std_files.append((canon_scripts / s_name, f"persian-subtitle-standard/scripts/{s_name}"))
+            studio_files.append((ref_f, f"subforge-fa-studio/references/{ref_f.name}"))
+    for s_name in sorted(studio_scripts_allow):
+        studio_files.append((canon_scripts / s_name, f"subforge-fa-studio/scripts/{s_name}"))
 
-    std_zip = dist_dir / f"subforge-fa-v{version}-standard.zip"
-    std_skill = dist_dir / f"persian-subtitle-standard-v{version}.skill"
-    _write_archive_pair(std_files, std_zip, std_skill)
+    studio_zip = dist_dir / f"SubForge-FA-v{version}-Studio.zip"
+    studio_skill = dist_dir / f"subforge-fa-studio-v{version}.skill"
+    _write_archive_pair(studio_files, studio_zip, studio_skill)
 
-    # 3. Edition 3: Ultimate (Full Audio+Video Studio Engine)
-    ult_root = repo_root / "editions" / "ultimate"
-    ult_files: list[tuple[Path, str]] = [
-        (ult_root / "SKILL.md", "persian-subtitle-ultimate/SKILL.md"),
-        (ult_root / "README.md", "persian-subtitle-ultimate/README.md"),
-        (ult_root / "README.fa.md", "persian-subtitle-ultimate/README.fa.md"),
-        (ult_root / "requirements.txt", "persian-subtitle-ultimate/requirements.txt"),
-        (ult_root / "requirements-whisper.txt", "persian-subtitle-ultimate/requirements-whisper.txt"),
+    # 3. Edition 3: Cinema (Full Audio+Video Studio Engine)
+    cinema_root = repo_root / "editions" / "cinema"
+    cinema_files: list[tuple[Path, str]] = [
+        (cinema_root / "SKILL.md", "subforge-fa-cinema/SKILL.md"),
+        (cinema_root / "README.md", "subforge-fa-cinema/README.md"),
+        (cinema_root / "README.fa.md", "subforge-fa-cinema/README.fa.md"),
+        (cinema_root / "requirements.txt", "subforge-fa-cinema/requirements.txt"),
+        (cinema_root / "requirements-whisper.txt", "subforge-fa-cinema/requirements-whisper.txt"),
     ]
     for ref_f in sorted(canon_refs.glob("*")):
         if ref_f.is_file():
-            ult_files.append((ref_f, f"persian-subtitle-ultimate/references/{ref_f.name}"))
+            cinema_files.append((ref_f, f"subforge-fa-cinema/references/{ref_f.name}"))
     for py_f in sorted(canon_scripts.glob("*.py")):
-        ult_files.append((py_f, f"persian-subtitle-ultimate/scripts/{py_f.name}"))
+        cinema_files.append((py_f, f"subforge-fa-cinema/scripts/{py_f.name}"))
 
-    ult_zip = dist_dir / f"subforge-fa-v{version}-ultimate.zip"
-    ult_skill = dist_dir / f"persian-subtitle-ultimate-v{version}.skill"
-    _write_archive_pair(ult_files, ult_zip, ult_skill)
+    cinema_zip = dist_dir / f"SubForge-FA-v{version}-Cinema.zip"
+    cinema_skill = dist_dir / f"subforge-fa-cinema-v{version}.skill"
+    _write_archive_pair(cinema_files, cinema_zip, cinema_skill)
 
-    artifacts = [lite_zip, lite_skill, std_zip, std_skill, ult_zip, ult_skill]
+    artifacts = [classic_zip, classic_skill, studio_zip, studio_skill, cinema_zip, cinema_skill]
     sums_path = dist_dir / "SHA256SUMS.txt"
     sums_lines = [f"{_sha256(p)}  {p.name}" for p in artifacts]
     sums_path.write_text("\n".join(sums_lines) + "\n", encoding="utf-8")

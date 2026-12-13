@@ -19,7 +19,7 @@
 
 SubForge FA ships in **3 standalone, purpose-built editions** so you can pick the exact balance of simplicity, studio QA precision, and audio/video synchronization for your setup:
 
-| Feature / Requirement | 🟢 [Edition 1: Lite](editions/lite/README.md) | 🔵 [Edition 2: Standard](editions/standard/README.md) | 🟣 [Edition 3: Ultimate](editions/ultimate/README.md) |
+| Feature / Requirement | 🟢 [Edition 1: Classic](editions/classic/README.md) | 🔵 [Edition 2: Studio](editions/studio/README.md) | 🟣 [Edition 3: Cinema](editions/cinema/README.md) |
 | :--- | :---: | :---: | :---: |
 | **Target Workflow** | Fast EN + AR (+ FR) `.srt` translation | Full Studio Subtitle-Only Engine | Complete Cinema Studio (Video + Audio + Subs) |
 | **External Python Packages** | **Zero** (Pure Python 3.10+ stdlib) | Lightweight (`numpy`, `scipy`, `charset-normalizer`) | Lightweight + optional `openai-whisper` |
@@ -33,16 +33,16 @@ SubForge FA ships in **3 standalone, purpose-built editions** so you can pick th
 | **Subtitle Doctor (`repair`) & TV Series (`batch`)** | — | ✅ | ✅ |
 | **Acoustic Video Sync (`vad` / `whisper` + Cut Locator)** | — | — | ✅ |
 | **MKV/MP4 Embedded Subtitle Inspect & Extract** | — | — | ✅ |
-| **Release Archive (`v1.0.0`)** | `subforge-fa-v1.0.0-lite.zip` | `subforge-fa-v1.0.0-standard.zip` | `subforge-fa-v1.0.0-ultimate.zip` |
+| **Release Archive (`v1.0.0`)** | `SubForge-FA-v1.0.0-Classic.zip` | `SubForge-FA-v1.0.0-Studio.zip` | `SubForge-FA-v1.0.0-Cinema.zip` |
 
 ### Which Edition Should I Pick?
-- **Pick 🟢 [Lite](editions/lite/README.md)** if your `.srt` files are already synced and you want a **zero-dependency** drop-in skill that runs anywhere in 10 seconds.
-- **Pick 🔵 [Standard](editions/standard/README.md)** *(Recommended for 80% of users)* if you want **10/10 studio quality** (14-gate anti-hallucination QA, Virastar typography, FFT AR/FR calibration, TV series batch mode, Subtitle Doctor) **without** installing FFmpeg or Whisper.
-- **Pick 🟣 [Ultimate](editions/ultimate/README.md)** if you work directly with `.mkv`/`.mp4` video files and want **0% sync drift** (3-second Zero-ML VAD sync, 5-point Whisper word verification, Theatrical/Unrated cut-jump localization, and MKV stream extraction).
+- **Pick 🟢 [Classic](editions/classic/README.md)** if your `.srt` files are already synced and you want a **zero-dependency** drop-in skill that runs anywhere in 10 seconds.
+- **Pick 🔵 [Studio](editions/studio/README.md)** *(Recommended for 80% of users)* if you want **10/10 studio quality** (14-gate anti-hallucination QA, Virastar typography, FFT AR/FR calibration, TV series batch mode, Subtitle Doctor) **without** installing FFmpeg or Whisper.
+- **Pick 🟣 [Cinema](editions/cinema/README.md)** if you work directly with `.mkv`/`.mp4` video files and want **0% sync drift** (3-second Zero-ML VAD sync, 5-point Whisper word verification, Theatrical/Unrated cut-jump localization, and MKV stream extraction).
 
 ---
 
-## Architecture Overview (Full Ultimate Pipeline)
+## Architecture Overview (Full Cinema Pipeline)
 
 ```mermaid
 flowchart LR
@@ -62,15 +62,15 @@ flowchart LR
 ## Installation
 
 ### Option 1: Install Your Chosen Edition as an AI Agent Skill
-Download the archive for **Lite**, **Standard**, or **Ultimate** from [GitHub Releases](https://github.com/POuRIos/subforge-fa/releases) (`.zip` or `.skill`), and extract it into your agent's skills directory:
+Download the archive for **Classic**, **Studio**, or **Cinema** from [GitHub Releases](https://github.com/POuRIos/subforge-fa/releases) (`.zip` or `.skill`), and extract it into your agent's skills directory:
 - **Antigravity:** `~/.gemini/config/skills/<edition-folder>`
 - **Claude Code:** `~/.claude/skills/<edition-folder>`
 - **Cursor / Project-local:** `.cursor/skills/<edition-folder>` or `.agents/skills/<edition-folder>`
 
 Then install only the dependencies for your chosen edition:
-- **Lite:** *(Nothing to install!)*
-- **Standard:** `pip install -r requirements.txt`
-- **Ultimate:** `pip install -r requirements.txt` (+ optional `pip install -r requirements-whisper.txt`) + FFmpeg on `PATH`
+- **Classic:** *(Nothing to install!)*
+- **Studio:** `pip install -r requirements.txt`
+- **Cinema:** `pip install -r requirements.txt` (+ optional `pip install -r requirements-whisper.txt`) + FFmpeg on `PATH`
 
 ### Option 2: Install Full CLI Package (`subforge`)
 ```bash
@@ -83,7 +83,7 @@ subforge --version
 ---
 
 ## Documentation
-- **Edition Guides:** [🟢 Lite Guide](editions/lite/README.md) • [🔵 Standard Guide](editions/standard/README.md) • [🟣 Ultimate Guide](editions/ultimate/README.md)
+- **Edition Guides:** [🟢 Classic Guide](editions/classic/README.md) • [🔵 Studio Guide](editions/studio/README.md) • [🟣 Cinema Guide](editions/cinema/README.md)
 - **Architecture & QA:** [Architecture](docs/architecture.md) • [14-Gate QA Specification](docs/qa-gates.md)
 - **CLI Reference:** [English](docs/cli-reference.md) | [فارسی](docs/cli-reference.fa.md)
 - **Craft Playbook:** [Localization Playbook](skills/persian-subtitle-translator/references/localization-playbook.md)

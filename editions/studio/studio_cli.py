@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Unified CLI entrypoint for SubForge FA — Standard Edition (Subtitle-Only Studio).
+Unified CLI entrypoint for SubForge FA — Studio Edition (Subtitle-Only Studio).
 Exposes prepare, validate-chunk, status, build, verify, repair, and batch.
 Does NOT require FFmpeg or Whisper.
 """
@@ -50,12 +50,12 @@ _COMMANDS = {
 
 
 def _print_help() -> None:
-    print(f"SubForge FA Standard v{__version__} — Subtitle-Only Studio Localization & 14-Gate QA Engine\n")
-    print("Usage: python standard_cli.py <command> [options]\n")
+    print(f"SubForge FA Studio v{__version__} — Subtitle-Only Studio Localization & 14-Gate QA Engine\n")
+    print("Usage: python studio_cli.py <command> [options]\n")
     print("Commands:")
     for cmd, desc in _COMMANDS.items():
         print(f"  {cmd:<16} {desc}")
-    print("\nRun `python standard_cli.py <command> --help` for command-specific options.")
+    print("\nRun `python studio_cli.py <command> --help` for command-specific options.")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -64,7 +64,7 @@ def main(argv: list[str] | None = None) -> int:
         _print_help()
         return 0
     if args[0] in ("-V", "--version"):
-        print(f"subforge-fa-standard {__version__}")
+        print(f"subforge-fa-studio {__version__}")
         return 0
 
     cmd, rest = args[0], args[1:]

@@ -1,7 +1,7 @@
 ---
-name: persian-subtitle-standard
+name: subforge-fa-studio
 description: >-
-  Mid-tier studio Persian (Farsi) subtitle localization & 14-gate QA skill (SubForge FA — Standard Edition).
+  Mid-tier studio Persian (Farsi) subtitle localization & 14-gate QA skill (SubForge FA — Studio Edition).
   Subtitle-only engine (NO FFmpeg, NO Whisper, NO video file required).
   Requires only lightweight Python libs (numpy, scipy, charset-normalizer).
   Enforces: (0) pre-translation plot & character research, (1) zero-drop workpack preparation
@@ -13,7 +13,7 @@ description: >-
   (4) 14-gate Studio QA + Pass 2 Polish, and (5) strict single-file output (<Original_EN>.fa.srt).
 ---
 
-# SubForge FA — Standard Edition (`persian-subtitle-standard`)
+# SubForge FA — Studio Edition (`subforge-fa-studio`)
 
 This is the **Subtitle-Only Studio Engine** — ideal when you have subtitle files (`.srt`, `.vtt`, `.ass`) without needing video/audio acoustic probing (`FFmpeg` / `Whisper` are **not** required).
 
@@ -23,12 +23,12 @@ This is the **Subtitle-Only Studio Engine** — ideal when you have subtitle fil
 - `scripts/verify_subtitles.py` — **14-Gate Studio QA** + Composite `0–100` Studio Score.
 - `scripts/repair_subtitle.py` — Standalone Subtitle Doctor (`repair`).
 - `scripts/batch_series.py` — TV Series Season orchestrator (`batch`).
-- `scripts/standard_cli.py` — Unified CLI (`python scripts/standard_cli.py <command> ...`).
+- `scripts/studio_cli.py` — Unified CLI (`python scripts/studio_cli.py <command> ...`).
 
 > [!IMPORTANT]
 > Read [references/localization-playbook.md](./references/localization-playbook.md) before Phase 2 translation.
 > On Windows PowerShell, invoke Python as `python` (not `python3`). Keep temporary workpacks outside the movie folder.
-> *(Need acoustic sync against a `.mkv`/`.mp4` video file or MKV embedded stream extraction? Use **Edition 3: Ultimate**.)*
+> *(Need acoustic sync against a `.mkv`/`.mp4` video file or MKV embedded stream extraction? Use **Edition 3: Cinema**.)*
 
 ---
 
@@ -44,7 +44,7 @@ This is the **Subtitle-Only Studio Engine** — ideal when you have subtitle fil
 
 ## The 5-Phase Subtitle-Only Studio Pipeline
 
-Let `$CLI` be `<SKILL_DIR>/scripts/standard_cli.py`.
+Let `$CLI` be `<SKILL_DIR>/scripts/studio_cli.py`.
 
 ### Phase 0: Pre-Translation Narrative & Character Research
 Search IMDb/Wikipedia/web for the full plot, ending/twists, character relationships, era/slang, and tone before translating cue 1.

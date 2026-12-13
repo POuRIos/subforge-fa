@@ -1,16 +1,16 @@
 ---
-name: persian-subtitle-ultimate
+name: subforge-fa-cinema
 description: >-
   Complete cinema studio Persian (Farsi) subtitle localization, dual-engine acoustic video/audio
-  synchronization, Virastar typography, and 14-gate QA skill (SubForge FA — Ultimate Edition).
-  Includes everything in Standard PLUS FFmpeg/FFprobe MKV embedded subtitle extraction,
+  synchronization, Virastar typography, and 14-gate QA skill (SubForge FA — Cinema Edition).
+  Includes everything in Studio PLUS FFmpeg/FFprobe MKV embedded subtitle extraction,
   3-second Zero-ML VAD bandpass FFT audio sync, 5-point Whisper word-level acoustic probe,
   and binary-search cut-jump localization (--repair-piecewise) for Theatrical vs. Unrated editions.
 ---
 
-# SubForge FA — Ultimate Edition (`persian-subtitle-ultimate`)
+# SubForge FA — Cinema Edition (`subforge-fa-cinema`)
 
-This is the **Full Cinema Studio Engine** combining everything in Standard with **Dual-Engine Acoustic Video/Audio Synchronization** (`sync_audio.py`) so subtitles are acoustically locked to the exact video file before translation even begins.
+This is the **Full Cinema Studio Engine** combining everything in **Studio** with **Dual-Engine Acoustic Video/Audio Synchronization** (`sync_audio.py`) so subtitles are acoustically locked to the exact video file before translation even begins.
 
 - `scripts/sync_audio.py` — MKV/MP4 stream inspector (`inspect`), embedded subtitle extractor (`extract-sub`), Zero-ML FFmpeg bandpass VAD sync (`--mode vad`), and 5-point Whisper word-level probe + binary-search cut locator (`--mode whisper --repair-piecewise`).
 - `scripts/prepare_workpack.py` — Multi-format ingest, FFT AR/FR calibration + Trust Gate + 4-quarter cut check, foreign hardsub recovery, `bible_seed.json`, and `<=60`-cue micro-chunks.
@@ -26,7 +26,7 @@ This is the **Full Cinema Studio Engine** combining everything in Standard with 
 
 ---
 
-## The 6-Phase Ultimate Studio Pipeline
+## The 6-Phase Cinema Studio Pipeline
 
 Let `$CLI` be `<SKILL_DIR>/scripts/subforge_cli.py`.
 

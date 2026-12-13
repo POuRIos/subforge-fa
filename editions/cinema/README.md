@@ -1,12 +1,12 @@
-# SubForge FA — Edition 3: Ultimate (`persian-subtitle-ultimate`)
+# SubForge FA — Edition 3: Cinema (`subforge-fa-cinema`)
 
 [🇮🇷 **نسخه فارسی (Persian Guide)**](README.fa.md) | [⬅️ **Back to Main Comparison**](../../README.md)
 
-**Ultimate** is the **Complete Cinema Studio Engine**. It includes every feature of **Standard** (14-Gate QA, Virastar typography, FFT AR/FR sync, `bible.json`, TV Series batch mode, Subtitle Doctor) **PLUS Dual-Engine Acoustic Video/Audio Sync** so your subtitles are verified against the actual movie audio before translating a single line.
+**Cinema** is the **Complete Cinema Studio Engine**. It includes every feature of **Studio** (14-Gate QA, Virastar typography, FFT AR/FR sync, `bible.json`, TV Series batch mode, Subtitle Doctor) **PLUS Dual-Engine Acoustic Video/Audio Sync** so your subtitles are verified against the actual movie audio before translating a single line.
 
 ---
 
-## Who Should Choose Ultimate?
+## Who Should Choose Cinema?
 - Archival perfectionists and power users working directly with `.mkv` / `.mp4` movie files.
 - Releases plagued by **25 ↔ 23.976 FPS drift**, **constant intro offsets**, or **Theatrical vs. Unrated cut jumps** in the middle of the film.
 - Users who want to **inspect and extract embedded MKV subtitle tracks** cleanly with one command.

@@ -1,7 +1,7 @@
 ---
-name: persian-subtitle-lite
+name: subforge-fa-classic
 description: >-
-  Lightweight, zero-dependency Persian (Farsi) subtitle translator skill (SubForge FA — Lite Edition).
+  Lightweight, zero-dependency Persian (Farsi) subtitle translator skill (SubForge FA — Classic Edition).
   Uses Python 3.10+ standard library ONLY (no pip installs, no FFmpeg, no Whisper).
   Translates English + Arabic (+ optional French) SRT subtitles with pre-translation plot research,
   natural colloquial Persian, zero self-censorship, Arabic singular/plural/gender disambiguation,
@@ -9,12 +9,12 @@ description: >-
   Clean UTF-8 without BOM + BiDi RTL, and single-file output (<Original_EN>.fa.srt).
 ---
 
-# SubForge FA — Lite Edition (`persian-subtitle-lite`)
+# SubForge FA — Classic Edition (`subforge-fa-classic`)
 
 A fast, zero-dependency 4-step workflow for translating English + Arabic (+ optional French) `.srt` subtitles into natural Persian using **only Python 3.10+ standard library**.
 
 > **No external libraries, no FFmpeg, no Whisper required.**
-> Need FFT AR/FR calibration, Virastar typography, `bible.json` glossary locking, and 14-gate anti-hallucination QA? Use **Standard** or **Ultimate** edition.
+> Need FFT AR/FR calibration, Virastar typography, `bible.json` glossary locking, and 14-gate anti-hallucination QA? Use **Studio** or **Cinema** edition.
 
 ---
 
@@ -31,20 +31,20 @@ A fast, zero-dependency 4-step workflow for translating English + Arabic (+ opti
 
 ## 4-Step Workflow
 
-### Step 1: Align & Chunk (`lite_align.py`)
+### Step 1: Align & Chunk (`classic_align.py`)
 ```bash
-python "<SKILL_DIR>/scripts/lite_align.py" --en "<master_en.srt>" --ar "<ar.srt>" --fr "<fr.srt>" --out "<work_dir>" --chunk-size 80
+python "<SKILL_DIR>/scripts/classic_align.py" --en "<master_en.srt>" --ar "<ar.srt>" --fr "<fr.srt>" --out "<work_dir>" --chunk-size 80
 ```
 
 ### Step 2: Translate Chunks 1-to-1
 Read `<work_dir>/chunks/chunk_01.json`, `chunk_02.json`, ... directly and save translations to `<work_dir>/translations/chunk_XX.json` (`{"1": "...", "2": "..."}`). Keep character names consistent and never merge or skip cues.
 
-### Step 3: Build Single Output (`lite_build.py`)
+### Step 3: Build Single Output (`classic_build.py`)
 ```bash
-python "<SKILL_DIR>/scripts/lite_build.py" --work "<work_dir>" --out "<target_dir>/<Original_EN_Name>.fa.srt"
+python "<SKILL_DIR>/scripts/classic_build.py" --work "<work_dir>" --out "<target_dir>/<Original_EN_Name>.fa.srt"
 ```
 
-### Step 4: Verify 6 Core Gates (`lite_verify.py`)
+### Step 4: Verify 6 Core Gates (`classic_verify.py`)
 ```bash
-python "<SKILL_DIR>/scripts/lite_verify.py" "<target_dir>/<Original_EN_Name>.fa.srt" --en "<master_en.srt>"
+python "<SKILL_DIR>/scripts/classic_verify.py" "<target_dir>/<Original_EN_Name>.fa.srt" --en "<master_en.srt>"
 ```
