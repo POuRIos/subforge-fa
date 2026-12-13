@@ -17,6 +17,7 @@ htmlcov/
 # Workpacks & local subtitle artifacts
 *_workpack/
 *.fa.srt
+!showcase/*.fa.srt
 *.fa.vtt
 *.fa.ass
 qa_review.md
