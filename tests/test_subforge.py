@@ -479,15 +479,139 @@ class TestRepairBatchCLIAndPackaging(unittest.TestCase):
         sys.path.insert(0, str(REPO_ROOT / "scripts"))
         from package_release import build_release_archives
 
-        with tempfile.TemporaryDirectory() as td:
-            # Test archive content hygiene using real skill dir -> temp dist
-            artifacts = build_release_archives(REPO_ROOT, version="1.0.0")
-            self.assertEqual(len(artifacts), 3)
-            with zipfile.ZipFile(artifacts[0], "r") as zf:
+        artifacts = build_release_archives(REPO_ROOT, version="1.0.0")
+        self.assertEqual(len(artifacts), 7)
+        for z_p in [a for a in artifacts if a.suffix in (".zip", ".skill")]:
+            with zipfile.ZipFile(z_p, "r") as zf:
                 names = zf.namelist()
-                self.assertIn("persian-subtitle-translator/SKILL.md", names)
-                self.assertIn("persian-subtitle-translator/scripts/subforge_cli.py", names)
                 self.assertFalse(any("__pycache__" in n or n.endswith(".pyc") for n in names))
+
+
+class TestThreeEditions(unittest.TestCase):
+    def test_26_lite_zero_external_dependencies(self) -> None:
+        import ast
+
+        lite_scripts = REPO_ROOT / "editions" / "lite" / "persian-subtitle-lite" / "scripts"
+        forbidden_pkgs = {"numpy", "scipy", "charset_normalizer", "chardet", "whisper", "torch", "pysrt"}
+        for py_f in sorted(lite_scripts.glob("*.py")):
+            tree = ast.parse(py_f.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    for alias in node.names:
+                        self.assertNotIn(alias.name.split(".")[0], forbidden_pkgs, f"External import in {py_f.name}: {alias.name}")
+                elif isinstance(node, ast.ImportFrom) and node.module:
+                    self.assertNotIn(node.module.split(".")[0], forbidden_pkgs, f"External import in {py_f.name}: {node.module}")
+
+    def test_27_lite_end_to_end_pipeline(self) -> None:
+        import subprocess
+
+        lite_scripts = REPO_ROOT / "editions" / "lite" / "persian-subtitle-lite" / "scripts"
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            en_p = tmp / "Movie.en.srt"
+            ar_p = tmp / "Movie.ar.srt"
+            fr_p = tmp / "Movie.fr.srt"
+            work = tmp / "work"
+            out_fa = tmp / "Movie.en.fa.srt"
+
+            en_p.write_text(
+                "1\n00:00:05,000 --> 00:00:08,000\nStop right there!\n\n"
+                "2\n00:00:09,000 --> 00:00:11,000\n[SIGHS]\n\n"
+                "3\n01:55:00,000 --> 01:60:00,000\nVisit HD-BB.ORG\n",
+                encoding="utf-8",
+            )
+            ar_p.write_bytes("1\r\n00:00:05,000 --> 00:00:08,000\r\nتوقّفوا!\r\n".encode("cp1256"))
+            fr_p.write_text("1\n00:00:05,000 --> 00:00:08,000\nArrêtez !\n\n2\n00:00:14,000 --> 00:00:16,000\n{\\an8}Où est l'empereur ?\n", encoding="utf-8")
+
+            r1 = subprocess.run([sys.executable, str(lite_scripts / "lite_align.py"), "--en", str(en_p), "--ar", str(ar_p), "--fr", str(fr_p), "--out", str(work)], capture_output=True, text=True)
+            self.assertEqual(r1.returncode, 0, r1.stderr)
+            hardsubs = json.loads((work / "fr_hardsubs.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(hardsubs), 1)
+
+            # Refusal on missing key
+            (work / "translations" / "chunk_01.json").write_text("{}", encoding="utf-8")
+            r_bad = subprocess.run([sys.executable, str(lite_scripts / "lite_build.py"), "--work", str(work), "--out", str(out_fa)], capture_output=True, text=True)
+            self.assertNotEqual(r_bad.returncode, 0)
+
+            # Complete translation + build + verify
+            (work / "translations" / "chunk_01.json").write_text(json.dumps({"1": "همون‌جا وایسین!"}, ensure_ascii=False), encoding="utf-8")
+            r2 = subprocess.run([sys.executable, str(lite_scripts / "lite_build.py"), "--work", str(work), "--out", str(out_fa)], capture_output=True, text=True)
+            self.assertEqual(r2.returncode, 0, r2.stderr)
+            self.assertFalse(out_fa.read_bytes().startswith(b"\xef\xbb\xbf"))
+
+            r3 = subprocess.run([sys.executable, str(lite_scripts / "lite_verify.py"), str(out_fa), "--en", str(en_p)], capture_output=True, text=True)
+            self.assertEqual(r3.returncode, 0, r3.stdout + r3.stderr)
+
+    def test_28_package_all_three_editions(self) -> None:
+        sys.path.insert(0, str(REPO_ROOT / "scripts"))
+        from package_release import build_release_archives
+
+        artifacts = build_release_archives(REPO_ROOT, version="1.0.0")
+        names_out = {a.name for a in artifacts}
+        self.assertEqual(
+            names_out,
+            {
+                "subforge-fa-v1.0.0-lite.zip",
+                "persian-subtitle-lite-v1.0.0.skill",
+                "subforge-fa-v1.0.0-standard.zip",
+                "persian-subtitle-standard-v1.0.0.skill",
+                "subforge-fa-v1.0.0-ultimate.zip",
+                "persian-subtitle-ultimate-v1.0.0.skill",
+                "SHA256SUMS.txt",
+            },
+        )
+        with zipfile.ZipFile(REPO_ROOT / "dist" / "subforge-fa-v1.0.0-lite.zip", "r") as zf:
+            ns = set(zf.namelist())
+            self.assertIn("persian-subtitle-lite/SKILL.md", ns)
+            self.assertIn("persian-subtitle-lite/scripts/lite_align.py", ns)
+            self.assertFalse(any("sync_audio.py" in x or "srt_utils.py" in x for x in ns))
+        with zipfile.ZipFile(REPO_ROOT / "dist" / "subforge-fa-v1.0.0-standard.zip", "r") as zf:
+            ns = set(zf.namelist())
+            self.assertIn("persian-subtitle-standard/SKILL.md", ns)
+            self.assertIn("persian-subtitle-standard/scripts/standard_cli.py", ns)
+            self.assertFalse(any("sync_audio.py" in x for x in ns))
+        with zipfile.ZipFile(REPO_ROOT / "dist" / "subforge-fa-v1.0.0-ultimate.zip", "r") as zf:
+            ns = set(zf.namelist())
+            self.assertIn("persian-subtitle-ultimate/SKILL.md", ns)
+            self.assertIn("persian-subtitle-ultimate/scripts/sync_audio.py", ns)
+            self.assertIn("persian-subtitle-ultimate/scripts/subforge_cli.py", ns)
+            self.assertIn("persian-subtitle-ultimate/requirements-whisper.txt", ns)
+
+    def test_29_extracted_standard_zip_runs_standalone(self) -> None:
+        import subprocess
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            with zipfile.ZipFile(REPO_ROOT / "dist" / "subforge-fa-v1.0.0-standard.zip", "r") as zf:
+                zf.extractall(tmp)
+            cli = tmp / "persian-subtitle-standard" / "scripts" / "standard_cli.py"
+            self.assertEqual(subprocess.run([sys.executable, str(cli), "--version"], check=False).returncode, 0)
+            en_p = tmp / "film.srt"
+            en_p.write_text("1\n00:00:05,000 --> 00:00:08,000\nHello world.\n", encoding="utf-8")
+            wp = tmp / "wp"
+            out_fa = tmp / "film.fa.srt"
+            self.assertEqual(subprocess.run([sys.executable, str(cli), "prepare", "--en", str(en_p), "--out", str(wp)], capture_output=True).returncode, 0)
+            (wp / "translations" / "chunk_01.json").write_text(json.dumps({"1": "سلام دنیا."}, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(subprocess.run([sys.executable, str(cli), "build", "--workpack", str(wp), "--out", str(out_fa)], capture_output=True).returncode, 0)
+            self.assertEqual(subprocess.run([sys.executable, str(cli), "verify", str(out_fa), "--workpack", str(wp)], capture_output=True).returncode, 0)
+
+    def test_30_extracted_ultimate_zip_runs_standalone(self) -> None:
+        import subprocess
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            with zipfile.ZipFile(REPO_ROOT / "dist" / "subforge-fa-v1.0.0-ultimate.zip", "r") as zf:
+                zf.extractall(tmp)
+            cli = tmp / "persian-subtitle-ultimate" / "scripts" / "subforge_cli.py"
+            self.assertEqual(subprocess.run([sys.executable, str(cli), "--version"], check=False).returncode, 0)
+            en_p = tmp / "film.srt"
+            en_p.write_text("1\n00:00:05,000 --> 00:00:08,000\nHello cinema.\n", encoding="utf-8")
+            wp = tmp / "wp"
+            out_fa = tmp / "film.fa.srt"
+            self.assertEqual(subprocess.run([sys.executable, str(cli), "prepare", "--en", str(en_p), "--out", str(wp)], capture_output=True).returncode, 0)
+            (wp / "translations" / "chunk_01.json").write_text(json.dumps({"1": "سلام سینما."}, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(subprocess.run([sys.executable, str(cli), "build", "--workpack", str(wp), "--out", str(out_fa)], capture_output=True).returncode, 0)
+            self.assertEqual(subprocess.run([sys.executable, str(cli), "verify", str(out_fa), "--workpack", str(wp)], capture_output=True).returncode, 0)
 
 
 if __name__ == "__main__":

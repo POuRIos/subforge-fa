@@ -17,47 +17,46 @@
 
 ---
 
-## چرا ترجمه‌های معمولی هوش مصنوعی نمره ۷ از ۱۰ می‌گیرند — و SubForge FA چطور به ۱۰ از ۱۰ می‌رسد؟
+## انتخاب نسخه متناسب با نیاز شما (۳ مدل مجزا)
 
-این پروژه دقیقاً برای حذف خطاهای واقعی و تکرارشونده‌ی ترجمه زیرنویس با هوش مصنوعی طراحی شده است:
+پروژه **SubForge FA** در قالب **۳ نسخه مستقل و شخصی‌سازی‌شده** منتشر شده تا هر کاربر دقیقاً متناسب با امکانات سیستم و نیازش انتخاب کند:
 
-| خطای رایج در زیرنویس‌های معمولی | راه‌حل مهندسی‌شده در SubForge FA |
-| :--- | :--- |
-| **نامتقارن شدن تایم‌لاین و اختلاف نسخه (Cut)** | **موتور دوتایی سینک صوتی:** حالت سریع Zero-ML (`vad` با FFT باند صدای انسان در ۳ ثانیه) + حالت دقیق `whisper` ۵ نقطه‌ای با جست‌وجوی دودویی محل برش + استخراج مستقیم زیرنویس از MKV. |
-| **توهم و جاافتادن دیالوگ در میانه فیلم** | خرد کردن به **میکروچانک‌های حداکثر ۶۰ خطی** با پنجره زمینه ۵ خطی، اعتبارسنجی لحظه‌ای زیر ۵۰ میلی‌ثانیه (`validate-chunk`) و **آشکارساز پنجره لغزنده توهم (`DRIFT_CLUSTER`)**. |
-| **ناپدید شدن دیالوگ روی تلویزیون و پلیرها** | قفل تکمیل بودن ۱ به ۱ (در صورت حذف حتی یک خط خروجی نمی‌سازد)، پالایش جراحی SDH با حفظ ترانه‌ها (`♪`) و ایتالیک (`<i>`)، خروجی **Clean UTF-8 بدون BOM**، نشانگرهای BiDi RTL و حذف هم‌پوشانی هم‌لایه. |
-| **خطوط طولانی ۹۰ کاراکتری و سرعت خواندن غیرممکن** | **بالانسر زبانی خطوط فارسی** (سقف ۴۲ کاراکتر، حداکثر ۲ خط، بدون شکستن وسط حروف اضافه و کسره) + قابلیت `--comfort-timing`. |
-| **تغییر املای اسم‌ها و پاورقی‌های آماتوری** | قفل واژه‌نامه **`bible.json`**، ماتریس `تو`/`شما`، ویراستار فارسی **Virastar** (اصلاح خودکار نیم‌فاصله‌ها) و ممنوعیت یادداشت مترجم داخل `[...]` و `(...)`. |
+| ویژگی / پیش‌نیاز | 🟢 [نسخه ۱: لایت (Lite)](editions/lite/README.fa.md) | 🔵 [نسخه ۲: استاندارد (Standard)](editions/standard/README.fa.md) | 🟣 [نسخه ۳: آلتیمیت (Ultimate)](editions/ultimate/README.fa.md) |
+| :--- | :---: | :---: | :---: |
+| **کاربرد اصلی** | ترجمه سریع فقط با EN + AR (+ FR) | موتور استودیویی زیرنویس (بدون نیاز به فیلم) | استودیو کامل سینما (ویدیو + صوت + زیرنویس) |
+| **پکیج‌های خارجی پایتون** | **هیچ (صفر)** — فقط پایتون خام ۳.۱۰+ | سبک (`numpy`, `scipy`, `charset-normalizer`) | سبک + اختیاری `openai-whisper` |
+| **نیاز به FFmpeg یا فایل ویدیو؟** | **ندارد** | **ندارد** | **دارد** (برای سینک صوتی با فیلم) |
+| **انکدینگ (`cp1256`/UTF-8/بدون BOM) و BiDi RTL** | ✅ | ✅ | ✅ |
+| **ابهام‌زدایی عربی و هاردساب فرانسوی (`{\an8}`)** | ✅ | ✅ (+ کالیبراسیون FFT و Trust Gate) | ✅ (+ کالیبراسیون FFT و Trust Gate) |
+| **قفل واژه‌نامه `bible.json` و میکروچانک ۶۰ خطی** | — | ✅ | ✅ |
+| **اعتبارسنجی لحظه‌ای `<50ms` چانک (`validate-chunk`)** | — | ✅ | ✅ |
+| **ویراستار Virastar، شکست خط و خروجی `.vtt`/`.ass`** | — | ✅ | ✅ |
+| **ممیزی کیفیت و کشف توهم (`DRIFT_CLUSTER`)** | ۶ گیت سریع | ✅ کامل ۱۴ گیت + نمره ۰ تا ۱۰۰ | ✅ کامل ۱۴ گیت + نمره ۰ تا ۱۰۰ |
+| **پزشک تعمیر زیرنویس (`repair`) و حالت سریال (`batch`)** | — | ✅ | ✅ |
+| **سینک صوتی با ویدیو (`vad` / `whisper` + کشف محل برش)** | — | — | ✅ |
+| **بررسی و استخراج زیرنویس از فایل MKV/MP4** | — | — | ✅ |
+| **فایل دانلودی در ریلیز `v1.0.0`** | `subforge-fa-v1.0.0-lite.zip` | `subforge-fa-v1.0.0-standard.zip` | `subforge-fa-v1.0.0-ultimate.zip` |
+
+### کدام نسخه را انتخاب کنم؟
+- **🟢 [لایت (Lite)](editions/lite/README.fa.md):** اگر فایل‌های انگلیسی و عربی شما از قبل با فیلم همگام هستند و می‌خواهید بدون نصب **حتی یک پکیج** در ۱۰ ثانیه ترجمه را شروع کنید.
+- **🔵 [استاندارد (Standard)](editions/standard/README.fa.md)** *(پیشنهادی برای ۸۰٪ کاربران)*: اگر فقط فایل‌های زیرنویس را دارید ولی کیفیت واقعی **۱۰ از ۱۰** می‌خواهید (گیت ۱۴گانه ضدتوهم، ویراستار Virastar، کالیبراسیون FFT، پزشک زیرنویس و حالت فصل سریال) — بدون دردسر نصب FFmpeg و Whisper.
+- **🟣 [آلتیمیت (Ultimate)](editions/ultimate/README.fa.md):** اگر فایل ویدیو (`.mkv`/`.mp4`) هم دارید و می‌خواهید قبل از ترجمه، سینک زیرنویس با صدای واقعی فیلم (شامل کشف اختلاف فریم‌ریت و اختلاف نسخه Theatrical/Unrated) قفل شود.
 
 ---
 
-## پیش‌نیازها (Prerequisites)
+## نصب سریع نسخه دلخواه
 
-| ابزار | کاربرد | وضعیت |
-| :--- | :--- | :--- |
-| **Python 3.10+** | هسته پایپلاین (`numpy`, `scipy`, `charset-normalizer`) | **اجباری** |
-| **FFmpeg و FFprobe** | بررسی استریم‌های ویدیو، استخراج زیرنویس از MKV و سینک صوتی `vad` | **پیشنهادی** (برای سینک ویدیو ضروری) |
-| **OpenAI Whisper** | تطبیق کلمه‌به‌کلمه و پیدا کردن محل دقیق اختلاف نسخه (`pip install subforge-fa[whisper]`) | اختیاری |
-| **فونت Vazirmatn** | رندر تمیز و استاندارد هنگام خروجی گرفتن با فرمت `.ass` | اختیاری |
+۱. فایل `.zip` یا `.skill` نسخه انتخابی خود (**Lite**، **Standard** یا **Ultimate**) را از صفحه [Releases گیت‌هاب](https://github.com/POuRIos/subforge-fa/releases) دانلود کنید.
+۲. پوشه داخل فایل را در مسیر اسکیل‌های ایجنت خود قرار دهید:
+   - **Antigravity:** `~/.gemini/config/skills/<edition-folder>`
+   - **Claude Code:** `~/.claude/skills/<edition-folder>`
+   - **Cursor / پروژه:** `.cursor/skills/<edition-folder>` یا `.agents/skills/<edition-folder>`
+۳. پیش‌نیازهای همان نسخه را نصب کنید:
+   - **Lite:** هیچ پیش‌نیازی ندارد!
+   - **Standard:** `pip install -r requirements.txt`
+   - **Ultimate:** `pip install -r requirements.txt` (+ اختیاری `pip install -r requirements-whisper.txt`) + نصب FFmpeg
 
----
-
-## نصب و راه‌اندازی
-
-### روش ۱: نصب به‌عنوان اسکیل روی ایجنت‌های هوش مصنوعی (Antigravity / Claude Code / Cursor)
-۱. فایل `persian-subtitle-translator-v1.0.0.skill` یا `subforge-fa-v1.0.0-skill.zip` را از بخش [Releases گیت‌هاب](https://github.com/POuRIos/subforge-fa/releases) دانلود کنید.
-۲. پوشه `persian-subtitle-translator/` را در مسیر اسکیل‌های ایجنت خود کپی کنید:
-   - **Antigravity:** `~/.gemini/config/skills/persian-subtitle-translator`
-   - **Claude Code:** `~/.claude/skills/persian-subtitle-translator`
-   - **Cursor / پروژه:** `.cursor/skills/persian-subtitle-translator` یا `.agents/skills/persian-subtitle-translator`
-۳. پیش‌نیازهای پایتون را نصب کنید:
-```bash
-pip install -r requirements.txt
-# اختیاری برای فعال‌سازی Whisper:
-pip install -r requirements-whisper.txt
-```
-
-### روش ۲: نصب مستقیم دستور خط فرمان `subforge`
+برای نصب کامل پکیج خط فرمان `subforge`:
 ```bash
 git clone https://github.com/POuRIos/subforge-fa.git
 cd subforge-fa
@@ -67,59 +66,11 @@ subforge --version
 
 ---
 
-## راهنمای سریع دستورات (`subforge`)
-
-### ۱. بررسی ویدیو و همگام‌سازی صوتی
-```bash
-# نمایش ترک‌های صوتی و زیرنویس‌های داخل فایل MKV/MP4
-subforge inspect "movie.mkv"
-
-# بررسی سینک صوتی (auto به‌صورت خودکار از Whisper یا در نبودش از VAD استفاده می‌کند)
-subforge sync --video "movie.mkv" --srt "movie.en.srt" --mode auto --apply --out "workpack/en.synced.srt"
-```
-
-### ۲. ساخت ورک‌پک (کالیبراسیون FFT عربی/فرانسوی + بازیابی هاردساب)
-```bash
-subforge prepare --en "movie.en.srt" --ar "movie.ar.srt" --fr "movie.fr.srt" --out "workpack" --chunk-size 60
-```
-
-### ۳. کنترل لحظه‌ای هر چانک و وضعیت پیشرفت
-```bash
-subforge validate-chunk --workpack "workpack" --chunk 1
-subforge status --workpack "workpack"
-```
-
-### ۴. ساخت نهایی و ممیزی ۱۴ مرحله‌ای استودیویی
-```bash
-subforge build --workpack "workpack" --out "movie.en.fa.srt"
-subforge verify "movie.en.fa.srt" --workpack "workpack" --report "workpack/qa_review.md"
-```
-
-### ۵. پزشک مستقل زیرنویس (`repair`)
-برای تعمیر زیرنویس‌های خراب قدیمی (حذف BOM و انکدینگ `cp1256`، تبدیل حروف عربی، اصلاح نیم‌فاصله، شکست خط، حذف هم‌پوشانی و تبدیل فریم‌ریت `25 -> 23.976`):
-```bash
-subforge repair --in "messy.fa.srt" --out "clean.fa.srt" --fps-from 25 --fps-to 23.976 --comfort-timing
-```
-
-### ۶. حالت فصل کامل سریال (`batch`)
-```bash
-subforge batch prepare --dir "./Season01" --out "./season1_workpack"
-subforge batch status --workpack-root "./season1_workpack"
-subforge batch verify --dir "./Season01" --workpack-root "./season1_workpack"
-```
-
----
-
-## خلاصه گیت‌های ۱۴گانه کنترل کیفیت (Studio Score 0–100)
-۱. **G1** انکدینگ Clean UTF-8 بدون BOM | ۲. **G2** سلامت ساختار SRT، یکنواختی زمان و نبود هم‌پوشانی هم‌لایه | ۳. **G3** پوشش ۱۰۰٪ BiDi RTL (`\u202B...\u202C`) | ۴. **G4** حذف نام گویندگان بدون خطای کاذب روی دونقطه دیالوگ | ۵. **G5** الفبای خالص فارسی (صفر `ي`/`ك`) | ۶. **G6** انطباق ۱ به ۱ تعداد و زمان شروع بلوک‌ها | ۷. **G7** آشکارساز ضدتوهم پنجره لغزنده (`DRIFT_CLUSTER` و `ENTITY_DROP`) | ۸. **G8** قفل واژه‌نامه `bible.json` | ۹. **G9** خوانایی، حداکثر ۲ خط، سقف ۴۵ کاراکتر و CPS ≤ 24 | ۱۰. **G10** ممنوعیت پاورقی مترجم `[...]`/`(...)` | ۱۱. **G11** حفظ ایتالیک (`<i>`) و ترانه (`♪`) | ۱۲. **G12** ویراستار نیم‌فاصله و تکرار سهوی | ۱۳. **G13** یکدستی لحن و نبود کلمات لاتین جاافتاده | ۱۴. **G14** کنترل بلوک‌های برق‌آسا (`<450ms`) و چسبیده (`>10s`).
-
----
-
-## مستندات تکمیلی
-- [معماری سیستم (Architecture)](docs/architecture.md)
-- [مشخصات کامل گیت‌های ۱۴گانه (QA Gates)](docs/qa-gates.md)
-- [راهنمای دستورات CLI (فارسی)](docs/cli-reference.fa.md) | [CLI Reference (English)](docs/cli-reference.md)
-- [کتابچه بومی‌سازی زیرنویس فارسی](skills/persian-subtitle-translator/references/localization-playbook.md)
+## مستندات اختصاصی و تکمیلی
+- **راهنمای اختصاصی هر ۳ نسخه:** [🟢 راهنمای Lite](editions/lite/README.fa.md) • [🔵 راهنمای Standard](editions/standard/README.fa.md) • [🟣 راهنمای Ultimate](editions/ultimate/README.fa.md)
+- **معماری و گیت‌های کنترل کیفیت:** [Architecture](docs/architecture.md) • [14-Gate QA](docs/qa-gates.md)
+- **راهنمای دستورات CLI:** [فارسی](docs/cli-reference.fa.md) | [English](docs/cli-reference.md)
+- **کتابچه بومی‌سازی زیرنویس فارسی:** [Localization Playbook](skills/persian-subtitle-translator/references/localization-playbook.md)
 - [تغییرات نسخه (CHANGELOG)](CHANGELOG.md) • [مشارکت (CONTRIBUTING)](CONTRIBUTING.md)
 
 ## مجوز انتشار

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Release Packager for SubForge FA.
-Packages `skills/persian-subtitle-translator/` into clean, drop-in archives:
-  - dist/subforge-fa-v<version>-skill.zip
-  - dist/persian-subtitle-translator-v<version>.skill
-  - dist/SHA256SUMS.txt
-Excludes __pycache__, *.pyc, and temporary artifacts.
+3-Edition Release Packager for SubForge FA.
+Builds completely self-contained, drop-in agent skill archives inside `dist/`:
+  1. Edition 1 (Lite):     subforge-fa-v<v>-lite.zip     & persian-subtitle-lite-v<v>.skill
+  2. Edition 2 (Standard): subforge-fa-v<v>-standard.zip & persian-subtitle-standard-v<v>.skill
+  3. Edition 3 (Ultimate): subforge-fa-v<v>-ultimate.zip & persian-subtitle-ultimate-v<v>.skill
+  4. SHA256SUMS.txt covering all 6 archives.
 """
 from __future__ import annotations
 
@@ -27,41 +27,98 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def build_release_archives(repo_root: Path, version: str = "1.0.0") -> list[Path]:
-    skill_dir = repo_root / "skills" / "persian-subtitle-translator"
-    if not skill_dir.exists():
-        raise FileNotFoundError(f"Skill directory not found: {skill_dir}")
+def _write_archive_pair(
+    file_mappings: list[tuple[Path, str]],
+    zip_path: Path,
+    skill_path: Path,
+) -> None:
+    for target in (zip_path, skill_path):
+        with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            for src, arcname in file_mappings:
+                zf.write(src, arcname)
 
+
+def build_release_archives(repo_root: Path, version: str = "1.0.0") -> list[Path]:
     dist_dir = repo_root / "dist"
     dist_dir.mkdir(parents=True, exist_ok=True)
 
-    zip_path = dist_dir / f"subforge-fa-v{version}-skill.zip"
-    skill_pkg_path = dist_dir / f"persian-subtitle-translator-v{version}.skill"
+    canon_skill = repo_root / "skills" / "persian-subtitle-translator"
+    canon_scripts = canon_skill / "scripts"
+    canon_refs = canon_skill / "references"
 
-    files_to_pack = sorted(
-        p for p in skill_dir.rglob("*")
-        if p.is_file()
-        and "__pycache__" not in p.parts
-        and p.suffix.lower() not in (".pyc", ".pyo")
-    )
-
-    for target in (zip_path, skill_pkg_path):
-        with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-            for fp in files_to_pack:
-                arcname = Path("persian-subtitle-translator") / fp.relative_to(skill_dir)
-                zf.write(fp, arcname.as_posix())
-
-    sums_path = dist_dir / "SHA256SUMS.txt"
-    lines = [
-        f"{_sha256(zip_path)}  {zip_path.name}",
-        f"{_sha256(skill_pkg_path)}  {skill_pkg_path.name}",
+    # 1. Edition 1: Lite (Pure Python stdlib)
+    lite_root = repo_root / "editions" / "lite"
+    lite_skill_dir = lite_root / "persian-subtitle-lite"
+    lite_files: list[tuple[Path, str]] = [
+        (lite_skill_dir / "SKILL.md", "persian-subtitle-lite/SKILL.md"),
+        (lite_root / "README.md", "persian-subtitle-lite/README.md"),
+        (lite_root / "README.fa.md", "persian-subtitle-lite/README.fa.md"),
     ]
-    sums_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    for py_f in sorted((lite_skill_dir / "scripts").glob("*.py")):
+        lite_files.append((py_f, f"persian-subtitle-lite/scripts/{py_f.name}"))
 
-    print(f"Packaged {len(files_to_pack)} files into:")
-    for out in (zip_path, skill_pkg_path, sums_path):
-        print(f"  - {out} ({out.stat().st_size} bytes)")
-    return [zip_path, skill_pkg_path, sums_path]
+    lite_zip = dist_dir / f"subforge-fa-v{version}-lite.zip"
+    lite_skill = dist_dir / f"persian-subtitle-lite-v{version}.skill"
+    _write_archive_pair(lite_files, lite_zip, lite_skill)
+
+    # 2. Edition 2: Standard (Subtitle-only studio — excludes sync_audio.py & subforge_cli.py)
+    std_root = repo_root / "editions" / "standard"
+    std_scripts_allow = {
+        "__init__.py",
+        "srt_utils.py",
+        "prepare_workpack.py",
+        "validate_chunk.py",
+        "build_subtitle.py",
+        "verify_subtitles.py",
+        "repair_subtitle.py",
+        "batch_series.py",
+    }
+    std_files: list[tuple[Path, str]] = [
+        (std_root / "SKILL.md", "persian-subtitle-standard/SKILL.md"),
+        (std_root / "README.md", "persian-subtitle-standard/README.md"),
+        (std_root / "README.fa.md", "persian-subtitle-standard/README.fa.md"),
+        (std_root / "requirements.txt", "persian-subtitle-standard/requirements.txt"),
+        (std_root / "standard_cli.py", "persian-subtitle-standard/scripts/standard_cli.py"),
+    ]
+    for ref_f in sorted(canon_refs.glob("*")):
+        if ref_f.is_file():
+            std_files.append((ref_f, f"persian-subtitle-standard/references/{ref_f.name}"))
+    for s_name in sorted(std_scripts_allow):
+        std_files.append((canon_scripts / s_name, f"persian-subtitle-standard/scripts/{s_name}"))
+
+    std_zip = dist_dir / f"subforge-fa-v{version}-standard.zip"
+    std_skill = dist_dir / f"persian-subtitle-standard-v{version}.skill"
+    _write_archive_pair(std_files, std_zip, std_skill)
+
+    # 3. Edition 3: Ultimate (Full Audio+Video Studio Engine)
+    ult_root = repo_root / "editions" / "ultimate"
+    ult_files: list[tuple[Path, str]] = [
+        (ult_root / "SKILL.md", "persian-subtitle-ultimate/SKILL.md"),
+        (ult_root / "README.md", "persian-subtitle-ultimate/README.md"),
+        (ult_root / "README.fa.md", "persian-subtitle-ultimate/README.fa.md"),
+        (ult_root / "requirements.txt", "persian-subtitle-ultimate/requirements.txt"),
+        (ult_root / "requirements-whisper.txt", "persian-subtitle-ultimate/requirements-whisper.txt"),
+    ]
+    for ref_f in sorted(canon_refs.glob("*")):
+        if ref_f.is_file():
+            ult_files.append((ref_f, f"persian-subtitle-ultimate/references/{ref_f.name}"))
+    for py_f in sorted(canon_scripts.glob("*.py")):
+        ult_files.append((py_f, f"persian-subtitle-ultimate/scripts/{py_f.name}"))
+
+    ult_zip = dist_dir / f"subforge-fa-v{version}-ultimate.zip"
+    ult_skill = dist_dir / f"persian-subtitle-ultimate-v{version}.skill"
+    _write_archive_pair(ult_files, ult_zip, ult_skill)
+
+    artifacts = [lite_zip, lite_skill, std_zip, std_skill, ult_zip, ult_skill]
+    sums_path = dist_dir / "SHA256SUMS.txt"
+    sums_lines = [f"{_sha256(p)}  {p.name}" for p in artifacts]
+    sums_path.write_text("\n".join(sums_lines) + "\n", encoding="utf-8")
+
+    all_out = artifacts + [sums_path]
+    print(f"Packaged 3 editions ({len(all_out)} artifacts):")
+    for out in all_out:
+        print(f"  - {out.name} ({out.stat().st_size} bytes)")
+    return all_out
 
 
 def main() -> int:

@@ -27,7 +27,7 @@ jobs:
 
       - name: Install dependencies & package
         run: |
-          python -m pip install --upgrade pip
+          python -m pip install --upgrade pip setuptools wheel
           pip install -r requirements.txt
           pip install -e . --no-build-isolation --no-deps
 
@@ -36,8 +36,8 @@ jobs:
           subforge --version
           subforge --help
 
-      - name: Run unit, integration & packaging tests
+      - name: Run unit, integration & 3-edition packaging tests
         run: python -m unittest discover -s tests -v
 
-      - name: Build release skill archives
+      - name: Build 3-edition release archives
         run: python scripts/package_release.py
