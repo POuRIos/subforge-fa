@@ -40,7 +40,8 @@ whisper = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/POuRIos/subforge-fa"
+Homepage = "https://pourios.github.io/subforge-fa/"
+Documentation = "https://github.com/POuRIos/subforge-fa#readme"
 Repository = "https://github.com/POuRIos/subforge-fa"
 Issues = "https://github.com/POuRIos/subforge-fa/issues"
 Changelog = "https://github.com/POuRIos/subforge-fa/blob/main/CHANGELOG.md"

@@ -2,18 +2,55 @@
 
 <div align="center">
 
-# SubForge FA
+<img src="assets/hero-banner.png" alt="SubForge FA — استودیوی هوشمند زیرنویس فارسی" width="100%" />
 
-**اسکیل استودیویی ترجمه، بومی‌سازی، همگام‌سازی صوتی و کنترل کیفیت ۱۴ مرحله‌ای زیرنویس فارسی**
-
-[![Release](https://img.shields.io/github/v/release/POuRIos/subforge-fa?style=for-the-badge&color=0ea5e9)](https://github.com/POuRIos/subforge-fa/releases)
+[![تست آنلاین](https://img.shields.io/badge/Live_Playground-تست_آنلاین-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white)](https://pourios.github.io/subforge-fa/)
+[![Release](https://img.shields.io/github/v/release/POuRIos/subforge-fa?style=for-the-badge&color=0284c7)](https://github.com/POuRIos/subforge-fa/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/POuRIos/subforge-fa/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/POuRIos/subforge-fa/actions)
+[![Discussions](https://img.shields.io/github/discussions/POuRIos/subforge-fa?style=for-the-badge&color=f59e0b)](https://github.com/POuRIos/subforge-fa/discussions)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
 
-[🇬🇧 **English README**](README.md) | 🇮🇷 **فارسی**
+[🇬🇧 **English README**](README.md) | 🇮🇷 **فارسی** | [🌐 **سایت تعاملی و تست آنلاین**](https://pourios.github.io/subforge-fa/)
 
 </div>
+
+---
+
+## دموی اجرای موتور
+
+<div align="center">
+  <img src="assets/demo.gif" alt="دموی اجرای SubForge FA" width="88%" />
+</div>
+
+---
+
+## بنچمارک واقعی: پرامپت معمولی هوش مصنوعی در برابر SubForge FA
+
+اندازه‌گیری‌شده با موتور واقعی `subforge verify` روی [بنچمارک فیلم آزاد Sintel (CC-BY 3.0)](showcase/README.fa.md): **خروجی معمولی نمره `1.0 / 100` (۷ خطای مسدودکننده)** و **خروجی SubForge FA نمره `100.0 / 100` (۰ خطا)** می‌گیرد.
+
+<div align="center">
+  <img src="assets/before-after.png" alt="مقایسه خروجی معمولی و SubForge FA" width="96%" />
+</div>
+
+---
+
+## نصب سریع ۳۰ ثانیه‌ای (تک‌خطی)
+
+**ویندوز (PowerShell — نصب خودکار نسخه Studio در Antigravity):**
+```powershell
+irm https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.ps1 | iex
+```
+
+**مک و لینوکس:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.sh | bash
+```
+
+**نصب مستقیم روی Claude Code / Cursor / Antigravity (`skills.sh`):**
+```bash
+npx skills add POuRIos/subforge-fa
+```
 
 ---
 

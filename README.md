@@ -1,17 +1,54 @@
 <div align="center">
 
-# SubForge FA
+<img src="assets/hero-banner.png" alt="SubForge FA — Studio Persian Subtitle Localization" width="100%" />
 
-**Studio-Grade Persian (Farsi) Subtitle Localization Skill, Dual-Engine Acoustic Sync, Virastar Typography & 14-Gate QA Engine**
-
-[![Release](https://img.shields.io/github/v/release/POuRIos/subforge-fa?style=for-the-badge&color=0ea5e9)](https://github.com/POuRIos/subforge-fa/releases)
+[![Live Playground](https://img.shields.io/badge/Live_Playground-Try_Online-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white)](https://pourios.github.io/subforge-fa/)
+[![Release](https://img.shields.io/github/v/release/POuRIos/subforge-fa?style=for-the-badge&color=0284c7)](https://github.com/POuRIos/subforge-fa/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/POuRIos/subforge-fa/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/POuRIos/subforge-fa/actions)
+[![Discussions](https://img.shields.io/github/discussions/POuRIos/subforge-fa?style=for-the-badge&color=f59e0b)](https://github.com/POuRIos/subforge-fa/discussions)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
 
-🇬🇧 **English** | [🇮🇷 **فارسی (Persian README)**](README.fa.md)
+🇬🇧 **English** | [🇮🇷 **فارسی (Persian README)**](README.fa.md) | [🌐 **Interactive Playground & Quiz**](https://pourios.github.io/subforge-fa/)
 
 </div>
+
+---
+
+## See It in Action
+
+<div align="center">
+  <img src="assets/demo.gif" alt="SubForge FA 6-Phase Workflow Demo" width="88%" />
+</div>
+
+---
+
+## Real Benchmark: Naive AI Prompt vs. SubForge FA
+
+Verified live with `subforge verify` on our reproducible [Sintel (CC-BY 3.0) Benchmark](showcase/README.md): **Naive AI scores `1.0 / 100` (7 Hard Errors)** while **SubForge FA scores `100.0 / 100` (0 Errors)**.
+
+<div align="center">
+  <img src="assets/before-after.png" alt="Naive AI vs SubForge FA Sintel Benchmark" width="96%" />
+</div>
+
+---
+
+## 30-Second One-Line Install
+
+**Windows PowerShell (Installs Studio Edition into Antigravity):**
+```powershell
+irm https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.ps1 | iex
+```
+
+**macOS / Linux:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.sh | bash
+```
+
+**Universal Agent Skills CLI (`skills.sh` — Claude Code / Cursor / Antigravity):**
+```bash
+npx skills add POuRIos/subforge-fa
+```
 
 ---
 

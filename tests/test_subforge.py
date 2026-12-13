@@ -613,6 +613,36 @@ class TestThreeEditions(unittest.TestCase):
             self.assertEqual(subprocess.run([sys.executable, str(cli), "build", "--workpack", str(wp), "--out", str(out_fa)], capture_output=True).returncode, 0)
             self.assertEqual(subprocess.run([sys.executable, str(cli), "verify", str(out_fa), "--workpack", str(wp)], capture_output=True).returncode, 0)
 
+    def test_31_showcase_benchmark_reproducible(self) -> None:
+        from verify_subtitles import audit_subtitle
+
+        en_ref = REPO_ROOT / "showcase" / "sintel_excerpt_en.srt"
+        naive_fa = REPO_ROOT / "showcase" / "sintel_naive_ai.fa.srt"
+        subforge_fa = REPO_ROOT / "showcase" / "sintel_subforge.fa.srt"
+
+        rep_naive = audit_subtitle(naive_fa, en_path=en_ref)
+        self.assertFalse(rep_naive["passed"])
+        self.assertLess(rep_naive["studio_score_100"], 80.0)
+
+        rep_sub = audit_subtitle(subforge_fa, en_path=en_ref)
+        self.assertTrue(rep_sub["passed"], rep_sub)
+        self.assertGreaterEqual(rep_sub["studio_score_100"], 95.0)
+
+    def test_32_visual_assets_site_and_installers_present(self) -> None:
+        required = [
+            REPO_ROOT / "assets" / "hero-banner.png",
+            REPO_ROOT / "assets" / "social-preview.png",
+            REPO_ROOT / "assets" / "before-after.png",
+            REPO_ROOT / "assets" / "demo.gif",
+            REPO_ROOT / "site" / "index.html",
+            REPO_ROOT / "scripts" / "install.ps1",
+            REPO_ROOT / "scripts" / "install.sh",
+        ]
+        for p in required:
+            self.assertTrue(p.exists(), f"Missing showcase asset: {p}")
+            self.assertGreater(p.stat().st_size, 0, f"Empty file: {p}")
+        self.assertLess((REPO_ROOT / "assets" / "demo.gif").stat().st_size, 2 * 1024 * 1024)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
