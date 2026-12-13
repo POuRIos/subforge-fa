@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SubForge FA — استودیوی هوشمند زیرنویس فارسی</title>
-  <meta name="description" content="Studio-grade Persian (Farsi) subtitle localization AI agent skill, dual-engine acoustic sync, Virastar typography, and 14-gate QA engine." />
-  <meta property="og:title" content="SubForge FA — Studio Persian Subtitle Localization & 14-Gate QA" />
-  <meta property="og:description" content="Zero-ML 3s acoustic sync, Virastar ZWNJ, BiDi RTL, and 14-Gate Anti-Hallucination QA. Classic • Studio • Cinema." />
+  <title>SubForge FA — ترجمه، سینک صوتی و ویراستاری زیرنویس فارسی</title>
+  <meta name="description" content="Persian subtitle translation, acoustic audio sync, and 14-gate QA verification for Claude Code, Cursor, and Antigravity." />
+  <meta property="og:title" content="SubForge FA — Persian Subtitle Localization &amp; Acoustic Sync" />
+  <meta property="og:description" content="Acoustic audio sync, Arabic/French cross-checking, Virastar ZWNJ, BiDi RTL, and 14-gate QA. Sade • Virast • Parde." />
   <meta property="og:image" content="https://pourios.github.io/subforge-fa/assets/social-preview.png" />
   <meta property="og:url" content="https://pourios.github.io/subforge-fa/" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -15,34 +15,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #060913;
-      --surface: #0C1322;
-      --surface-elev: #111B30;
-      --surface-code: #04070E;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-hi: rgba(56, 189, 248, 0.34);
-      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      --text: #F8FAFC;
-      --text-2: #CBD5E1;
-      --muted: #A8B8CF;
-      --sky: #38BDF8;
-      --sky-deep: #0284C7;
-      --amber: #FBBF24;
-      --green: #4ADE80;
-      --red: #FCA5A5;
-      --radius: 16px;
+      --bg: #0C0B0A;
+      --surface: #141311;
+      --surface-elev: #1A1815;
+      --surface-code: #080706;
+      --border: #28241F;
+      --border-hi: rgba(212, 163, 89, 0.45);
+      --specular: inset 0 1px 0 rgba(244, 239, 230, 0.05);
+      --text: #F4EFE6;
+      --text-2: #C2B9AA;
+      --muted: #8D8579;
+      --gold: #D4A359;
+      --sage: #52B788;
+      --terra: #E07A5F;
+      --radius: 12px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       background:
-        radial-gradient(920px 440px at 14% -4%, rgba(14, 165, 233, 0.14), transparent 70%),
-        radial-gradient(840px 420px at 88% 6%, rgba(245, 158, 11, 0.09), transparent 70%),
+        radial-gradient(880px 400px at 84% -4%, rgba(212, 163, 89, 0.09), transparent 72%),
         var(--bg);
       color: var(--text);
       font-family: 'Vazirmatn', 'Inter', system-ui, -apple-system, sans-serif;
-      line-height: 1.7;
+      line-height: 1.72;
       overflow-x: hidden;
     }
 
@@ -53,165 +50,125 @@
     }
 
     bdi { unicode-bidi: isolate; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-    a { color: var(--sky); text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    a { color: var(--gold); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    :focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; border-radius: 6px; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
 
-    /* Navigation */
+    /* Nav */
     nav {
       position: sticky; top: 0; z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(6, 9, 19, 0.86);
+      backdrop-filter: blur(12px);
+      background: rgba(12, 11, 10, 0.88);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 16px;
+      height: 62px; gap: 16px;
     }
     .brand {
       display: flex; align-items: center; gap: 10px;
-      font-weight: 800; font-size: 18px; color: #fff; white-space: nowrap; flex-shrink: 0;
+      font-weight: 800; font-size: 17.5px; color: var(--text); white-space: nowrap; flex-shrink: 0;
     }
-    .brand-mark { width: 28px; height: 28px; flex-shrink: 0; }
-    .brand-badge {
-      font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14); color: #7DD3FC;
-      border: 1px solid rgba(56, 189, 248, 0.34);
+    .brand-mark { width: 26px; height: 26px; flex-shrink: 0; }
+    .brand-ver {
+      font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+      background: var(--surface-elev); color: var(--text-2); border: 1px solid var(--border);
     }
-    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 600; }
     .nav-links a { color: var(--text-2); white-space: nowrap; }
-    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
     .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .nav-gh {
       display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
-      border-radius: 999px; font-size: 13px; font-weight: 600;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; font-size: 13px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
     }
-    .nav-gh:hover { background: rgba(255, 255, 255, 0.1); text-decoration: none; }
+    .nav-gh:hover { border-color: var(--border-hi); text-decoration: none; }
     .lang-btn {
-      padding: 6px 14px; border-radius: 999px;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      background: rgba(251, 191, 36, 0.12); color: var(--amber);
+      padding: 6px 13px; border-radius: 8px;
+      border: 1px solid var(--border-hi);
+      background: rgba(212, 163, 89, 0.10); color: var(--gold);
       font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; white-space: nowrap;
     }
-    .lang-btn:hover { background: rgba(251, 191, 36, 0.2); }
+    .lang-btn:hover { background: rgba(212, 163, 89, 0.18); }
 
     /* Hero */
     .hero {
-      padding: 48px 0 28px;
+      padding: 52px 0 36px;
       display: grid;
       grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
-      gap: 36px;
+      gap: 38px;
       align-items: center;
     }
     .hero > *, .quiz-grid > *, .pg-grid > *, .card, .install-box { min-width: 0; }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.34);
-      color: #7DD3FC; margin-bottom: 16px;
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 600; color: var(--gold);
+      margin-bottom: 12px; letter-spacing: 0.02em;
     }
     h1 {
-      font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; line-height: 1.24;
-      margin-bottom: 14px; letter-spacing: -0.01em;
-      background: linear-gradient(95deg, #FFFFFF 0%, #BAE6FD 58%, #FDE68A 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: clamp(28px, 3.5vw, 42px); font-weight: 800; line-height: 1.25;
+      margin-bottom: 14px; color: var(--text); letter-spacing: -0.015em;
     }
-    .hero-sub { color: var(--text-2); font-size: 15.5px; margin-bottom: 22px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .hero-sub { color: var(--text-2); font-size: 15.5px; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      padding: 10px 18px; border-radius: 9px; font-weight: 700; font-size: 13.5px;
       cursor: pointer; border: 1px solid transparent; font-family: inherit;
-      transition: transform 0.12s ease, opacity 0.12s ease, border-color 0.15s ease;
-      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease; white-space: nowrap;
     }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary {
-      background: linear-gradient(135deg, #0284C7, #0EA5E9);
-      color: #fff; box-shadow: 0 8px 24px rgba(14, 165, 233, 0.24), var(--specular);
-    }
-    .btn-secondary {
-      background: var(--surface); color: var(--text); border-color: var(--border);
-      box-shadow: var(--specular);
-    }
+    .btn-primary { background: var(--gold); color: #0C0B0A; }
+    .btn-primary:hover { background: #DFB26D; text-decoration: none; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); box-shadow: var(--specular); }
     .btn-secondary:hover { border-color: var(--border-hi); text-decoration: none; }
-    .btn-primary:hover { opacity: 0.94; text-decoration: none; }
 
     /* Install box */
     .install-box {
       background: var(--surface-code); border: 1px solid var(--border);
-      border-radius: 14px; overflow: hidden; box-shadow: var(--specular);
+      border-radius: var(--radius); overflow: hidden; box-shadow: var(--specular);
     }
     .tabs {
       display: flex; border-bottom: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.78); overflow-x: auto;
+      background: var(--surface); overflow-x: auto;
     }
     .tab {
-      padding: 9px 14px; font-size: 12px; font-weight: 700; color: var(--muted);
+      padding: 9px 14px; font-size: 12px; font-weight: 600; color: var(--muted);
       background: none; border: none; border-bottom: 2px solid transparent;
       cursor: pointer; font-family: inherit; white-space: nowrap;
     }
     .tab:hover { color: var(--text); }
-    .tab.active {
-      color: var(--sky); border-bottom-color: var(--sky);
-      background: rgba(56, 189, 248, 0.08);
-    }
+    .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
     .cmd-row {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; padding: 12px 14px; direction: ltr;
     }
-    .cmd-code {
-      font-size: 12.5px; color: #E2E8F0; overflow-x: auto;
-      white-space: nowrap; scrollbar-width: thin;
-    }
+    .cmd-code { font-size: 12.5px; color: var(--text); overflow-x: auto; white-space: nowrap; scrollbar-width: thin; }
     .copy-btn {
-      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface-elev); color: #BAE6FD; font-size: 12px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface-elev); color: var(--text-2); font-size: 12px; font-weight: 600;
       cursor: pointer; flex-shrink: 0; font-family: inherit; transition: all 0.15s ease;
     }
-    .copy-btn:hover { border-color: var(--border-hi); color: #fff; }
-    .copy-btn.copied {
-      background: rgba(34, 197, 94, 0.18); border-color: rgba(74, 222, 128, 0.5); color: var(--green);
-    }
+    .copy-btn:hover { border-color: var(--border-hi); color: var(--text); }
+    .copy-btn.copied { background: rgba(82, 183, 136, 0.14); border-color: rgba(82, 183, 136, 0.45); color: var(--sage); }
 
     .demo-frame {
-      border-radius: 18px; overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.30);
-      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6), var(--specular);
+      border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), var(--specular);
       background: var(--surface-code);
     }
     .demo-chrome {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 9px 14px; background: rgba(15, 23, 42, 0.9);
-      border-bottom: 1px solid var(--border); direction: ltr;
+      padding: 9px 14px; background: var(--surface); border-bottom: 1px solid var(--border); direction: ltr;
     }
-    .dots { display: flex; gap: 6px; }
-    .dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(148,163,184,0.35); }
-    .dots span:nth-child(1) { background: #F87171; }
-    .dots span:nth-child(2) { background: #FBBF24; }
-    .dots span:nth-child(3) { background: #4ADE80; }
     .demo-frame img { width: 100%; display: block; height: auto; }
-
-    /* Metric strip */
-    .metrics-strip {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
-      padding-bottom: 40px;
-    }
-    .metric-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 16px; box-shadow: var(--specular);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .metric-val { font-size: 17px; font-weight: 800; color: var(--sky); white-space: nowrap; }
-    .metric-lbl { font-size: 13px; color: var(--text-2); font-weight: 600; }
 
     /* Sections */
     section { padding: 52px 0; border-top: 1px solid var(--border); }
     .sec-head { margin-bottom: 24px; }
-    .sec-head h2 { font-size: clamp(22px, 2.5vw, 28px); font-weight: 800; margin-bottom: 6px; }
-    .sec-head p { color: var(--muted); font-size: 15px; }
+    .sec-head h2 { font-size: clamp(22px, 2.4vw, 27px); font-weight: 800; margin-bottom: 6px; color: var(--text); }
+    .sec-head p { color: var(--muted); font-size: 14.5px; max-width: 720px; }
 
     /* Quiz */
     .quiz-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 22px; align-items: stretch; }
@@ -224,92 +181,85 @@
     .q-title { font-weight: 700; font-size: 14px; margin-bottom: 9px; color: var(--text); }
     .q-opts { display: flex; flex-wrap: wrap; gap: 8px; }
     .q-opt {
-      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
-      background: rgba(6, 9, 19, 0.7); color: var(--text-2); font-size: 13px;
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-code); color: var(--text-2); font-size: 13px;
       cursor: pointer; font-family: inherit; transition: all 0.15s ease;
     }
-    .q-opt:hover { border-color: rgba(148, 163, 184, 0.4); color: #fff; }
-    .q-opt.selected {
-      border-color: var(--sky); background: rgba(56, 189, 248, 0.16);
-      color: #fff; font-weight: 700;
-    }
+    .q-opt:hover { border-color: #3E3931; color: var(--text); }
+    .q-opt.selected { border-color: var(--gold); background: rgba(212, 163, 89, 0.12); color: var(--text); font-weight: 700; }
     .rec-card {
       display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-      border-color: var(--border-hi);
-      background: linear-gradient(155deg, rgba(14, 165, 233, 0.12), rgba(12, 19, 34, 0.98));
+      border-color: var(--border-hi); background: var(--surface-elev);
     }
     .rec-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      background: rgba(74, 222, 128, 0.15); color: var(--green); border: 1px solid rgba(74, 222, 128, 0.35);
+      display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
+      background: rgba(212, 163, 89, 0.12); color: var(--gold); border: 1px solid var(--border-hi);
     }
-    .rec-title { font-size: 22px; font-weight: 800; margin: 10px 0 6px; display: flex; align-items: center; gap: 10px; }
-    .tier-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .rec-title { font-size: 22px; font-weight: 800; margin: 10px 0 6px; color: var(--text); }
     .rec-cmd-wrap {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--surface-code); padding: 10px 12px; border-radius: 10px;
+      background: var(--surface-code); padding: 10px 12px; border-radius: 8px;
       border: 1px solid var(--border); margin-bottom: 14px; direction: ltr;
     }
-    .rec-cmd-text { font-size: 12px; color: #E2E8F0; overflow-x: auto; white-space: nowrap; }
+    .rec-cmd-text { font-size: 12px; color: var(--text); overflow-x: auto; white-space: nowrap; }
 
     /* Playground */
     .pg-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
     .pg-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .pg-btns { display: flex; gap: 8px; flex-wrap: wrap; }
     textarea.srt-box {
-      width: 100%; min-height: 270px; background: var(--surface-code); color: #F1F5F9;
-      border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      width: 100%; min-height: 264px; background: var(--surface-code); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px;
       font-family: 'Vazirmatn', 'JetBrains Mono', monospace; font-size: 13.5px;
       line-height: 1.75; resize: vertical; unicode-bidi: plaintext;
     }
     .stat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .pill {
-      padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;
-      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      background: var(--surface-code); border: 1px solid var(--border); color: var(--text-2);
     }
-    .pill.good { color: var(--green); border-color: rgba(74, 222, 128, 0.35); }
-    .pill.warn { color: var(--amber); border-color: rgba(251, 191, 36, 0.35); }
-    .pill.bad { color: var(--red); border-color: rgba(248, 113, 113, 0.35); }
+    .pill.good { color: var(--sage); border-color: rgba(82, 183, 136, 0.35); }
+    .pill.warn { color: var(--gold); border-color: rgba(212, 163, 89, 0.4); }
 
-    /* Cinema Player Preview */
+    /* 2.39:1 Cinema Scope Preview */
     .player-preview {
-      margin-top: 18px; border-radius: 16px; overflow: hidden;
-      border: 1px solid var(--border); background: #03050B; box-shadow: var(--specular);
+      margin-top: 18px; border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border); background: #050504; box-shadow: var(--specular);
     }
     .player-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
       padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
-      font-size: 13px; font-weight: 700; color: var(--text-2);
+      font-size: 13px; font-weight: 600; color: var(--text-2);
     }
     .cue-pills { display: flex; gap: 6px; flex-wrap: wrap; }
     .cue-pill {
-      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
       border: 1px solid var(--border); background: var(--surface-code); color: var(--muted); cursor: pointer; font-family: inherit;
     }
-    .cue-pill.active { border-color: var(--sky); color: var(--sky); background: rgba(56, 189, 248, 0.12); }
+    .cue-pill.active { border-color: var(--gold); color: var(--gold); background: rgba(212, 163, 89, 0.10); }
     .player-stage {
-      min-height: 112px; padding: 24px 20px;
-      background: radial-gradient(500px 160px at 50% 85%, rgba(14, 165, 233, 0.10), transparent 70%), #020409;
+      min-height: 126px; padding: 26px 24px;
+      background: radial-gradient(480px 150px at 50% 90%, rgba(212, 163, 89, 0.06), transparent 70%), #050504;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center;
     }
     .player-sub {
-      font-size: 19px; font-weight: 600; color: #FFFFFF; line-height: 1.65;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.95);
+      font-size: 19px; font-weight: 600; color: #F7F4EE; line-height: 1.65;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.96), 0 0 2px rgba(0, 0, 0, 0.96);
       white-space: pre-line;
     }
 
     /* Benchmark & Gates */
     .bench-wrap {
-      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
       background: var(--surface-code); box-shadow: var(--specular);
     }
     .bench-img { width: 100%; display: block; height: auto; }
     .gates-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .gate-item {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px; font-size: 13.5px; box-shadow: var(--specular);
+      border-radius: var(--radius); padding: 16px; font-size: 13.5px; box-shadow: var(--specular);
     }
-    .gate-item strong { color: var(--sky); display: block; margin-bottom: 6px; font-size: 14px; }
+    .gate-item strong { color: var(--gold); display: block; margin-bottom: 6px; font-size: 13.5px; }
     .gate-item span { color: var(--text-2); }
 
     footer {
@@ -318,18 +268,15 @@
     }
     .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
 
-    /* Responsive Breakpoints */
     @media (max-width: 960px) {
       .hero { grid-template-columns: 1fr; padding-top: 32px; gap: 24px; }
-      .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .quiz-grid, .pg-grid { grid-template-columns: 1fr; }
       .gates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
       .container { padding: 0 16px; }
-      .nav-links { display: none; }
-      .brand-badge { display: none; }
-      .metrics-strip, .gates-grid { grid-template-columns: 1fr; }
+      .nav-links, .brand-ver { display: none; }
+      .gates-grid { grid-template-columns: 1fr; }
       .btn { width: 100%; }
       .rec-card .btn { width: auto; flex: 1; }
       .player-sub { font-size: 16px; }
@@ -341,17 +288,17 @@
     <div class="container nav-inner">
       <div class="brand">
         <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="2" y="5" width="28" height="22" rx="6" fill="#0D1526" stroke="#38BDF8" stroke-width="2"/>
-          <path d="M9 14h14M11 19h10" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="2.5" y="6" width="27" height="20" rx="4" fill="#141311" stroke="#D4A359" stroke-width="1.8"/>
+          <path d="M9 14.5h14M11.5 19.5h9" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round"/>
         </svg>
         <span>SubForge FA</span>
-        <span class="brand-badge mono">v1.0.0</span>
+        <span class="brand-ver mono">v1.0.0</span>
       </div>
       <div class="nav-links">
-        <a href="#quiz" data-fa="انتخاب نسخه" data-en="Editions">انتخاب نسخه</a>
-        <a href="#playground" data-fa="تست آنلاین زیرنویس" data-en="Playground">تست آنلاین زیرنویس</a>
-        <a href="#benchmark" data-fa="بنچمارک" data-en="Benchmark">بنچمارک</a>
-        <a href="#gates" data-fa="ممیزی ۱۴ گیت" data-en="14-Gate QA">ممیزی ۱۴ گیت</a>
+        <a href="#quiz" data-fa="نسخه‌ها" data-en="Editions"></a>
+        <a href="#playground" data-fa="ویراستار آنلاین" data-en="Playground"></a>
+        <a href="#benchmark" data-fa="بنچمارک" data-en="Benchmark"></a>
+        <a href="#gates" data-fa="ممیزی ۱۴ گیت" data-en="Checks"></a>
       </div>
       <div class="nav-actions">
         <a class="nav-gh" href="https://github.com/POuRIos/subforge-fa" target="_blank" rel="noopener">
@@ -366,20 +313,20 @@
   <main class="container">
     <div class="hero">
       <div>
-        <span class="hero-tag" data-fa-html="اسکیل ایجنت <bdi dir='ltr'>AI</bdi> + موتور استودیویی ۱۴ گیت" data-en-html="AI Agent Skill + Deterministic 14-Gate Studio Engine"></span>
-        <h1 data-fa="زیرنویس فارسی در تراز استودیو؛ بدون خطای سینک و ترجمه ماشینی" data-en="Studio-Grade Persian Subtitles. Zero Drift, Zero Translationese."></h1>
-        <p class="hero-sub" data-fa-html="اسکیل تخصصی برای <bdi dir='ltr'>Claude Code</bdi>، <bdi dir='ltr'>Cursor</bdi> و <bdi dir='ltr'>Antigravity</bdi> با قفل سینک صوتی ۳ ثانیه‌ای، ویراستار <bdi dir='ltr'>Virastar</bdi>، بسته‌بندی <bdi dir='ltr'>BiDi RTL</bdi> و ممیزی ۱۴ مرحله‌ای ضدتوهم." data-en-html="Purpose-built localization pipeline for Claude Code, Cursor &amp; Antigravity featuring 3s Zero-ML acoustic VAD sync, Virastar ZWNJ, BiDi RTL embedding, and 14-Gate anti-hallucination QA."></p>
+        <span class="eyebrow mono" data-fa-html="SADE • VIRAST • PARDE &nbsp;/&nbsp; <bdi dir='ltr'>MIT</bdi>" data-en="SADE • VIRAST • PARDE  /  MIT LICENSE"></span>
+        <h1 data-fa="زیرنویس فارسی؛ هم‌زمان با صدا و بی‌نقص در نگارش" data-en="Persian subtitles that stay in sync with the film and read like a human wrote them."></h1>
+        <p class="hero-sub" data-fa-html="ابزار خط فرمان و اسکیل <bdi dir='ltr'>Claude Code</bdi>، <bdi dir='ltr'>Cursor</bdi> و <bdi dir='ltr'>Antigravity</bdi> که تایم‌لاین و کنترل کیفیت را از ترجمه جدا می‌کند تا هیچ خطی جا نیفتد و خروجی بوی ترجمه ماشینی ندهد." data-en="A CLI and skill for Claude Code, Cursor, and Antigravity that keeps timing, audio sync, and Persian orthography deterministic while letting the model focus on dialogue."></p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#playground" data-fa="آزمایش زنده پزشک زیرنویس" data-en="Try Live Subtitle Doctor"></a>
-          <a class="btn btn-secondary" href="https://github.com/POuRIos/subforge-fa/releases/tag/v1.0.0" target="_blank" rel="noopener" data-fa-html="دانلود نسخه <bdi dir='ltr'>v1.0.0</bdi>" data-en-html="Download v1.0.0"></a>
-          <a class="btn btn-secondary" href="https://github.com/POuRIos/subforge-fa/discussions" target="_blank" rel="noopener" data-fa="انجمن و گفتگو" data-en="Discussions"></a>
+          <a class="btn btn-primary" href="#playground" data-fa="آزمایش ویراستار آنلاین" data-en="Try Subtitle Doctor"></a>
+          <a class="btn btn-secondary" href="https://github.com/POuRIos/subforge-fa/releases/tag/v1.0.0" target="_blank" rel="noopener" data-fa-html="دریافت <bdi dir='ltr'>v1.0.0</bdi>" data-en="Download v1.0.0"></a>
+          <a class="btn btn-secondary" href="https://github.com/POuRIos/subforge-fa/discussions" target="_blank" rel="noopener" data-fa="انجمن گفتگو" data-en="Discussions"></a>
         </div>
         <div class="install-box">
           <div class="tabs" id="installTabs" role="tablist">
-            <button class="tab active" type="button" data-cmd="irm https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.ps1 | iex">Windows PowerShell</button>
+            <button class="tab active" type="button" data-cmd="irm https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.ps1 | iex">PowerShell</button>
             <button class="tab" type="button" data-cmd="curl -fsSL https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.sh | bash">macOS / Linux</button>
-            <button class="tab" type="button" data-cmd="npx skills add POuRIos/subforge-fa">Agent Skills CLI</button>
-            <button class="tab" type="button" data-cmd="pip install git+https://github.com/POuRIos/subforge-fa.git">Python CLI</button>
+            <button class="tab" type="button" data-cmd="npx skills add POuRIos/subforge-fa">Agent Skills</button>
+            <button class="tab" type="button" data-cmd="pip install git+https://github.com/POuRIos/subforge-fa.git">pip</button>
           </div>
           <div class="cmd-row">
             <code class="cmd-code mono" id="cmdDisplay">irm https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.ps1 | iex</code>
@@ -390,58 +337,39 @@
 
       <div class="demo-frame">
         <div class="demo-chrome">
-          <div class="dots"><span></span><span></span><span></span></div>
-          <span class="mono" style="font-size:11.5px;color:#94A3B8;">subforge-fa — 6-phase pipeline</span>
+          <span class="mono" style="font-size:11.5px;color:#8D8579;">subforge — 6-phase workflow</span>
+          <span class="mono" style="font-size:11px;color:#D4A359;">v1.0.0</span>
         </div>
-        <img src="assets/demo.gif" alt="SubForge FA 6-Phase Workflow Demo" />
-      </div>
-    </div>
-
-    <div class="metrics-strip">
-      <div class="metric-card">
-        <span class="metric-lbl" data-fa="نمره بنچمارک Sintel" data-en="Sintel Benchmark"></span>
-        <span class="metric-val mono">100 / 100</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-lbl" data-fa="سینک صوتی بدون ML" data-en="Zero-ML VAD Sync"></span>
-        <span class="metric-val mono">~3s FFT</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-lbl" data-fa="گیت‌های کنترل کیفیت" data-en="Studio QA Gates"></span>
-        <span class="metric-val mono">14 Gates</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-lbl" data-fa="نسخه‌های مستقل" data-en="Tailored Editions"></span>
-        <span class="metric-val mono">3 Tiers</span>
+        <img src="assets/demo.gif" alt="SubForge FA workflow" />
       </div>
     </div>
 
     <section id="quiz">
       <div class="sec-head">
-        <h2 data-fa-html="کدام نسخه <bdi dir='ltr'>SubForge FA</bdi> برای شما مناسب‌تر است؟" data-en-html="Which SubForge FA Edition Fits Your Workflow?"></h2>
-        <p data-fa="با ۳ انتخاب سریع، دقیقاً نسخه متناسب با ابزارهای سیستم خود را دریافت کنید." data-en="Answer 3 quick questions to get the exact edition, install command, and direct download.">با ۳ انتخاب سریع، دقیقاً نسخه متناسب با ابزارهای سیستم خود را دریافت کنید.</p>
+        <h2 data-fa="انتخاب نسخه متناسب با فایل‌های شما" data-en="Pick the Edition That Matches Your Files"></h2>
+        <p data-fa="بسته به اینکه فقط زیرنویس دارید یا فایل فیلم هم کنارتان است، یکی از سه نسخه زیر دقیقاً به کارتان می‌آید." data-en="Three editions built from the same core—choose based on whether you have video files and whether you can install Python packages."></p>
       </div>
       <div class="quiz-grid">
         <div class="card">
           <div class="q-block">
-            <div class="q-title" data-fa-html="۱. آیا فایل ویدیوی فیلم (<bdi dir='ltr'>.mkv / .mp4</bdi>) را در اختیار دارید؟" data-en="1. Do you have the video file (.mkv / .mp4) alongside the subtitles?"></div>
+            <div class="q-title" data-fa-html="۱. آیا فایل ویدیوی فیلم (<bdi dir='ltr'>.mkv / .mp4</bdi>) را دارید؟" data-en="1. Do you have the video file (.mkv / .mp4) alongside the subtitles?"></div>
             <div class="q-opts">
-              <button class="q-opt selected" type="button" data-q="video" data-v="no" data-fa="خیر، فقط فایل زیرنویس دارم" data-en="No, subtitles only"></button>
-              <button class="q-opt" type="button" data-q="video" data-v="yes" data-fa="بله، فایل فیلم هم دارم" data-en="Yes, I have the video file"></button>
+              <button class="q-opt selected" type="button" data-q="video" data-v="no" data-fa="نه، فقط فایل زیرنویس دارم" data-en="No, subtitles only"></button>
+              <button class="q-opt" type="button" data-q="video" data-v="yes" data-fa="بله، فایل فیلم هم هست" data-en="Yes, I have the video"></button>
             </div>
           </div>
           <div class="q-block">
-            <div class="q-title" data-fa-html="۲. آیا امکان نصب ۳ پکیج سبک پایتون (<bdi dir='ltr'>numpy / scipy</bdi>) را دارید؟" data-en="2. Can you install lightweight Python libs (numpy / scipy)?"></div>
+            <div class="q-title" data-fa-html="۲. آیا می‌توانید سه پکیج سبک پایتون (<bdi dir='ltr'>numpy / scipy</bdi>) را نصب کنید؟" data-en="2. Can you install lightweight Python libraries (numpy / scipy)?"></div>
             <div class="q-opts">
-              <button class="q-opt selected" type="button" data-q="deps" data-v="yes" data-fa="بله، مشکلی نیست" data-en="Yes, pip install is fine"></button>
-              <button class="q-opt" type="button" data-q="deps" data-v="no" data-fa="خیر، فقط کتابخانه استاندارد پایتون" data-en="No, pure Python stdlib only"></button>
+              <button class="q-opt selected" type="button" data-q="deps" data-v="yes" data-fa="بله، نصب می‌کنم" data-en="Yes, pip is fine"></button>
+              <button class="q-opt" type="button" data-q="deps" data-v="no" data-fa="نه، فقط پایتون خام" data-en="No, stdlib only"></button>
             </div>
           </div>
           <div class="q-block">
-            <div class="q-title" data-fa="۳. اولویت اصلی شما چیست؟" data-en="3. What is your top priority?"></div>
+            <div class="q-title" data-fa="۳. اولویت شما در این پروژه چیست؟" data-en="3. What matters more right now?"></div>
             <div class="q-opts">
-              <button class="q-opt selected" type="button" data-q="goal" data-v="qa" data-fa="کیفیت ۱۰/۱۰ + ویراستار + ممیزی ۱۴ گیت" data-en="10/10 QA + Virastar + Batch"></button>
-              <button class="q-opt" type="button" data-q="goal" data-v="fast" data-fa="شروع فوری در ۱۰ ثانیه" data-en="Instant 10-second setup"></button>
+              <button class="q-opt selected" type="button" data-q="goal" data-v="qa" data-fa="ویراستاری کامل و ممیزی ۱۴ گیت" data-en="Full Virastar &amp; 14-gate QA"></button>
+              <button class="q-opt" type="button" data-q="goal" data-v="fast" data-fa="شروع فوری بدون هیچ تنظیم اضافه" data-en="Quick start in 10 seconds"></button>
             </div>
           </div>
         </div>
@@ -449,10 +377,7 @@
         <div class="card rec-card" id="recCard">
           <div>
             <span class="rec-badge" id="recBadge"></span>
-            <h3 class="rec-title" id="recTitleWrap">
-              <span class="tier-dot" id="recDot"></span>
-              <span id="recTitle"></span>
-            </h3>
+            <h3 class="rec-title" id="recTitle"></h3>
             <p id="recDesc" style="color:var(--text-2);font-size:14px;"></p>
           </div>
           <div>
@@ -471,15 +396,15 @@
 
     <section id="playground">
       <div class="sec-head">
-        <h2 data-fa="آزمایشگاه زنده: پزشک زیرنویس فارسی (۱۰۰٪ داخل مرورگر)" data-en="Live In-Browser Persian Subtitle Doctor"></h2>
-        <p data-fa-html="زیرنویس به‌هم‌ریخته خود را وارد کنید تا در لحظه <bdi dir='ltr'>BOM</bdi>، حروف عربی <bdi dir='ltr'>ي/ك</bdi>، نیم‌فاصله امن <bdi dir='ltr'>Virastar</bdi>، پیشوند گوینده و جهت <bdi dir='ltr'>BiDi RTL</bdi> اصلاح شوند." data-en="Paste messy Persian SRT below to test live BOM stripping, Arabic ي/ك cleanup, safe Virastar ZWNJ normalization, speaker-prefix removal, and BiDi RTL wrapping."></p>
+        <h2 data-fa="ویراستار زنده زیرنویس فارسی" data-en="In-Browser Persian Subtitle Doctor"></h2>
+        <p data-fa-html="چند خط زیرنویس به‌هم‌ریخته را اینجا بگذارید تا در لحظه <bdi dir='ltr'>BOM</bdi>، حروف عربی <bdi dir='ltr'>ي/ك</bdi>، نیم‌فاصله امن، پیشوند گوینده و جهت <bdi dir='ltr'>BiDi RTL</bdi> اصلاح شوند." data-en="Paste messy Persian SRT to test BOM removal, Arabic ي/ك cleanup, safe ZWNJ spacing, speaker-prefix removal, and BiDi RTL wrapping locally in your browser."></p>
       </div>
       <div class="pg-grid">
         <div class="card">
           <div class="pg-head">
-            <strong data-fa-html="ورودی به‌هم‌ریخته (<bdi dir='ltr'>.srt</bdi>)" data-en="Messy Input (.srt)"></strong>
+            <strong data-fa-html="ورودی (<bdi dir='ltr'>.srt</bdi>)" data-en="Input (.srt)"></strong>
             <div class="pg-btns">
-              <button class="copy-btn" id="resetSampleBtn" type="button" data-fa="بارگذاری نمونه خراب" data-en="Load Sample"></button>
+              <button class="copy-btn" id="resetSampleBtn" type="button" data-fa="نمونه پیش‌فرض" data-en="Load Sample"></button>
               <button class="copy-btn" id="clearPgBtn" type="button" data-fa="پاک کردن" data-en="Clear"></button>
             </div>
           </div>
@@ -488,9 +413,9 @@
 
         <div class="card">
           <div class="pg-head">
-            <strong data-fa-html="خروجی استاندارد <bdi dir='ltr'>SubForge FA</bdi>" data-en="Clean SubForge FA Output"></strong>
+            <strong data-fa="خروجی اصلاح‌شده" data-en="Cleaned Output"></strong>
             <div class="pg-btns">
-              <button class="copy-btn" id="copyPgBtn" type="button" aria-live="polite" data-fa="کپی خروجی" data-en="Copy Clean"></button>
+              <button class="copy-btn" id="copyPgBtn" type="button" aria-live="polite" data-fa="کپی خروجی" data-en="Copy"></button>
               <button class="copy-btn" id="dlPgBtn" type="button" data-fa-html="دانلود <bdi dir='ltr'>.fa.srt</bdi>" data-en="Download .fa.srt"></button>
             </div>
           </div>
@@ -501,7 +426,7 @@
 
       <div class="player-preview">
         <div class="player-bar">
-          <span data-fa="پیش‌نمایش واقعی روی صفحه پخش‌کننده (Cinema Player Preview)" data-en="Real-Time Cinema Player Render Preview"></span>
+          <span data-fa="نمای واقعی روی صفحه فیلم (۲.۳۹:۱)" data-en="Preview on Cinema Frame (2.39:1)"></span>
           <div class="cue-pills" id="cuePills"></div>
         </div>
         <div class="player-stage">
@@ -512,45 +437,45 @@
 
     <section id="benchmark">
       <div class="sec-head">
-        <h2 data-fa-html="بنچمارک واقعی روی فیلم آزاد <bdi dir='ltr'>Sintel</bdi> (نمره ۱ از ۱۰۰ در برابر ۱۰۰ از ۱۰۰)" data-en="Real Reproducible Benchmark on Sintel (CC-BY 3.0)"></h2>
-        <p data-fa-html="سنجش مستقیم با موتور واقعی <bdi dir='ltr'>subforge verify</bdi> روی هر دو خروجی؛ قابل تکرار با ۲ دستور روی سیستم شما." data-en="Verified live by running subforge verify on both outputs — reproducible locally in 2 commands."></p>
+        <h2 data-fa-html="مقایسه واقعی روی فیلم آزاد <bdi dir='ltr'>Sintel</bdi> (<bdi dir='ltr'>CC-BY 3.0</bdi>)" data-en="Measured Diff on Sintel (CC-BY 3.0)"></h2>
+        <p data-fa-html="نتیجه اجرای واقعی <bdi dir='ltr'>subforge verify</bdi> روی خروجی بدون ابزار در برابر خروجی <bdi dir='ltr'>SubForge FA</bdi>." data-en="Verified live with subforge verify against the same English reference—reproducible locally in two commands."></p>
       </div>
       <div class="bench-wrap">
-        <img class="bench-img" src="assets/before-after.png" alt="Naive AI vs SubForge FA Benchmark" />
+        <img class="bench-img" src="assets/before-after.png" alt="Sintel benchmark comparison" />
       </div>
     </section>
 
     <section id="gates">
       <div class="sec-head">
-        <h2 data-fa-html="ممیزی ۱۴ مرحله‌ای استودیویی (<bdi dir='ltr'>14-Gate QA</bdi>)" data-en="14-Gate Studio QA Engine"></h2>
+        <h2 data-fa="ممیزی ۱۴ مرحله‌ای پیش از تحویل" data-en="14 Checks Before Shipping Any Subtitle"></h2>
       </div>
       <div class="gates-grid">
         <div class="gate-item">
-          <strong class="mono">G1–G2: Encoding &amp; Structure</strong>
-          <span data-fa-html="خروجی <bdi dir='ltr'>Clean UTF-8</bdi> بدون <bdi dir='ltr'>BOM</bdi>، شماره‌گذاری ۱ تا <bdi dir='ltr'>N</bdi> و تگ‌های بالانس‌شده" data-en="Clean UTF-8 (no BOM), sequential 1..N cues, and monotonic timestamps"></span>
+          <strong class="mono">G1–G2 • Structure</strong>
+          <span data-fa-html="فایل <bdi dir='ltr'>UTF-8</bdi> بدون <bdi dir='ltr'>BOM</bdi>، ترتیب صحیح شماره‌ها و زمان‌بندی بدون هم‌پوشانی" data-en="UTF-8 without BOM, sequential cue IDs, and non-overlapping timestamps"></span>
         </div>
         <div class="gate-item">
-          <strong class="mono">G3–G5: BiDi RTL &amp; Persian</strong>
-          <span data-fa-html="بسته‌بندی <bdi dir='ltr'>BiDi RTL (U+202B...U+202C)</bdi>، حذف نام گوینده و حذف حروف عربی <bdi dir='ltr'>ي/ك</bdi>" data-en="100% BiDi RTL wrapping, zero speaker prefixes, and zero Arabic ي/ك"></span>
+          <strong class="mono">G3–G5 • BiDi &amp; Persian</strong>
+          <span data-fa-html="ایزوله‌سازی <bdi dir='ltr'>BiDi RTL</bdi>، حذف نام گوینده و تبدیل حروف عربی <bdi dir='ltr'>ي/ك</bdi>" data-en="BiDi RTL embedding, zero speaker prefixes, and zero Arabic ي/ك"></span>
         </div>
         <div class="gate-item">
-          <strong class="mono">G6–G8: Anti-Hallucination</strong>
-          <span data-fa-html="قفل ۱ به ۱ تایم‌لاین و آشکارساز خوشه‌های توهم <bdi dir='ltr'>DRIFT_CLUSTER</bdi>" data-en="1:1 timestamp parity and DRIFT_CLUSTER hallucination detector"></span>
+          <strong class="mono">G6–G8 • Sync Parity</strong>
+          <span data-fa-html="قفل ۱ به ۱ تایم‌لاین و کشف خوشه‌های جامانده یا توهم <bdi dir='ltr'>DRIFT_CLUSTER</bdi>" data-en="1:1 cue parity and DRIFT_CLUSTER hallucination detection"></span>
         </div>
         <div class="gate-item">
-          <strong class="mono">G9–G14: Craft &amp; Virastar</strong>
-          <span data-fa-html="خوانایی <bdi dir='ltr'>CPS</bdi>، حفظ ترانه <bdi dir='ltr'>♪</bdi>، نیم‌فاصله امن و یکدستی واژه‌نامه" data-en="CPS readability, ♪ song retention, safe Virastar ZWNJ, and bible lock"></span>
+          <strong class="mono">G9–G14 • Craft</strong>
+          <span data-fa-html="خوانایی <bdi dir='ltr'>CPS</bdi>، حفظ ترانه‌ها <bdi dir='ltr'>♪</bdi>، نیم‌فاصله امن و یکدستی اسامی" data-en="Reading speed (CPS), ♪ song preservation, safe ZWNJ, and glossary lock"></span>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="container">
-    <span data-fa-html="پروژه متن‌باز <bdi dir='ltr'>SubForge FA v1.0.0</bdi> • مجوز <bdi dir='ltr'>MIT</bdi> • ساخته <a href='https://github.com/POuRIos' target='_blank' rel='noopener'>POuRIos</a>" data-en-html="SubForge FA v1.0.0 • MIT License • Built by <a href='https://github.com/POuRIos' target='_blank' rel='noopener'>POuRIos</a>"></span>
+    <span data-fa-html="<bdi dir='ltr'>SubForge FA v1.0.0</bdi> • مجوز <bdi dir='ltr'>MIT</bdi> • ساخته <a href='https://github.com/POuRIos' target='_blank' rel='noopener'>POuRIos</a>" data-en-html="SubForge FA v1.0.0 • MIT License • <a href='https://github.com/POuRIos' target='_blank' rel='noopener'>POuRIos</a>"></span>
     <div class="footer-links">
-      <a href="https://github.com/POuRIos/subforge-fa" target="_blank" rel="noopener" data-fa="مخزن گیت‌هاب" data-en="Repository"></a>
-      <a href="https://github.com/POuRIos/subforge-fa/releases" target="_blank" rel="noopener" data-fa="نسخه‌ها و دانلود" data-en="Releases"></a>
-      <a href="https://github.com/POuRIos/subforge-fa/discussions" target="_blank" rel="noopener" data-fa="انجمن گفتگو" data-en="Discussions"></a>
+      <a href="https://github.com/POuRIos/subforge-fa" target="_blank" rel="noopener" data-fa="مخزن گیت‌هاب" data-en="GitHub"></a>
+      <a href="https://github.com/POuRIos/subforge-fa/releases" target="_blank" rel="noopener" data-fa="دریافت نسخه‌ها" data-en="Releases"></a>
+      <a href="https://github.com/POuRIos/subforge-fa/discussions" target="_blank" rel="noopener" data-fa="گفتگو" data-en="Discussions"></a>
     </div>
   </footer>
 
@@ -568,15 +493,15 @@
         const html = btn.getAttribute('data-' + lang + '-html');
         if (html) btn.innerHTML = html;
         else btn.textContent = btn.getAttribute('data-' + lang) || orig;
-      }, 1600);
+      }, 1500);
     }
 
     function applyLang() {
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
       document.title = lang === 'fa'
-        ? 'SubForge FA — استودیوی هوشمند زیرنویس فارسی'
-        : 'SubForge FA — Studio Persian Subtitle Localization & 14-Gate QA';
+        ? 'SubForge FA — ترجمه، سینک صوتی و ویراستاری زیرنویس فارسی'
+        : 'SubForge FA — Persian Subtitle Localization & Acoustic Sync';
       langBtn.textContent = lang === 'fa' ? 'English' : 'فارسی';
 
       document.querySelectorAll('[data-fa], [data-fa-html]').forEach(el => {
@@ -598,7 +523,6 @@
       applyLang();
     });
 
-    // Install tabs
     const cmdDisplay = document.getElementById('cmdDisplay');
     document.querySelectorAll('#installTabs .tab').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -612,7 +536,6 @@
       flashCopied(e.currentTarget);
     });
 
-    // Quiz
     const quizState = { video: 'no', deps: 'yes', goal: 'qa' };
     document.querySelectorAll('.q-opt').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -625,50 +548,46 @@
     });
 
     function updateQuiz() {
-      let ed = 'studio';
-      if (quizState.video === 'yes') ed = 'cinema';
-      else if (quizState.deps === 'no' || quizState.goal === 'fast') ed = 'classic';
+      let ed = 'virast';
+      if (quizState.video === 'yes') ed = 'parde';
+      else if (quizState.deps === 'no' || quizState.goal === 'fast') ed = 'sade';
 
       const data = {
-        classic: {
-          color: '#4ADE80',
-          badgeFa: 'پیشنهاد سریع و سبک',
-          badgeEn: 'Zero-Dependency Pick',
-          titleFa: 'نسخه کلاسیک (Classic)',
-          titleEn: 'Classic Edition',
-          descFa: 'بدون نیاز به حتی یک پکیج خارجی (فقط پایتون استاندارد ۳.۱۰+). نصب و شروع در ۱۰ ثانیه برای زیرنویس‌های از قبل سینک‌شده.',
-          descEn: 'Zero external dependencies (pure Python 3.10+ stdlib). Instant 10-second start for already-synced subtitles.',
-          cmd: '& ([scriptblock]::Create((irm https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.ps1))) -Edition classic',
-          zip: 'https://github.com/POuRIos/subforge-fa/releases/download/v1.0.0/SubForge-FA-v1.0.0-Classic.zip',
-          skill: 'https://github.com/POuRIos/subforge-fa/releases/download/v1.0.0/subforge-fa-classic-v1.0.0.skill',
+        sade: {
+          badgeFa: 'سبک و بدون وابستگی',
+          badgeEn: 'Zero Dependencies',
+          titleFa: 'ساده (Sade)',
+          titleEn: 'Sade',
+          descFa: 'فقط با کتابخانه استاندارد پایتون ۳.۱۰+ اجرا می‌شود. مناسب زیرنویس‌هایی که از قبل با فیلم همگام هستند.',
+          descEn: 'Runs on Python 3.10+ stdlib alone—no pip installs, no FFmpeg, no Whisper. Best when your English SRT is already synced.',
+          cmd: '& ([scriptblock]::Create((irm https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.ps1))) -Edition sade',
+          zip: 'https://github.com/POuRIos/subforge-fa/releases/download/v1.0.0/SubForge-FA-v1.0.0-Sade.zip',
+          skill: 'https://github.com/POuRIos/subforge-fa/releases/download/v1.0.0/subforge-sade-v1.0.0.skill',
         },
-        studio: {
-          color: '#38BDF8',
-          badgeFa: 'پیشنهادی برای ۸۰٪ کاربران',
-          badgeEn: 'Recommended for 80% of Users',
-          titleFa: 'نسخه استودیو (Studio)',
-          titleEn: 'Studio Edition',
-          descFa: 'موتور کامل زیرنویس با ممیزی ۱۴ گیت ضدتوهم، ویراستار Virastar، کالیبراسیون FFT عربی/فرانسوی و حالت فصل سریال — بدون نیاز به FFmpeg.',
-          descEn: 'Complete subtitle-only studio with 14-Gate QA, Virastar ZWNJ, FFT AR/FR calibration, Subtitle Doctor & TV Series batch mode — zero FFmpeg.',
+        virast: {
+          badgeFa: 'پیشنهاد برای کار با فایل زیرنویس',
+          badgeEn: 'Recommended for Subtitles',
+          titleFa: 'ویراست (Virast)',
+          titleEn: 'Virast',
+          descFa: 'ممیزی ۱۴ گیت، نرمال‌ساز Virastar، کالیبراسیون FFT عربی/فرانسوی و حالت فصل سریال — بدون نیاز به FFmpeg یا فایل ویدیو.',
+          descEn: 'Full 14-gate QA, Virastar ZWNJ, FFT Arabic/French alignment, standalone repair, and TV season batch mode—no FFmpeg required.',
           cmd: 'irm https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.ps1 | iex',
-          zip: 'https://github.com/POuRIos/subforge-fa/releases/download/v1.0.0/SubForge-FA-v1.0.0-Studio.zip',
-          skill: 'https://github.com/POuRIos/subforge-fa/releases/download/v1.0.0/subforge-fa-studio-v1.0.0.skill',
+          zip: 'https://github.com/POuRIos/subforge-fa/releases/download/v1.0.0/SubForge-FA-v1.0.0-Virast.zip',
+          skill: 'https://github.com/POuRIos/subforge-fa/releases/download/v1.0.0/subforge-virast-v1.0.0.skill',
         },
-        cinema: {
-          color: '#FBBF24',
-          badgeFa: 'استودیوی کامل ویدیو و صوت',
-          badgeEn: 'Full Video & Audio Engine',
-          titleFa: 'نسخه سینما (Cinema)',
-          titleEn: 'Cinema Edition',
-          descFa: 'تمام امکانات Studio به همراه سینک صوتی ۳ ثانیه‌ای VAD، بررسی ۵ نقطه‌ای Whisper، کشف برش نسخه Theatrical/Unrated و استخراج MKV.',
-          descEn: 'Everything in Studio PLUS 3s Zero-ML VAD acoustic sync, 5-point Whisper probe, cut-jump binary search & MKV stream extraction.',
-          cmd: '& ([scriptblock]::Create((irm https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.ps1))) -Edition cinema',
-          zip: 'https://github.com/POuRIos/subforge-fa/releases/download/v1.0.0/SubForge-FA-v1.0.0-Cinema.zip',
-          skill: 'https://github.com/POuRIos/subforge-fa/releases/download/v1.0.0/subforge-fa-cinema-v1.0.0.skill',
+        parde: {
+          badgeFa: 'کامل‌ترین نسخه (فیلم + صوت)',
+          badgeEn: 'Full Video & Audio',
+          titleFa: 'پرده (Parde)',
+          titleEn: 'Parde',
+          descFa: 'تمام امکانات ویراست به همراه سینک صوتی ۳ ثانیه‌ای VAD، جست‌وجوی دودویی برش نسخه با Whisper و استخراج ترک‌های MKV.',
+          descEn: 'Everything in Virast plus 3s FFmpeg VAD sync, 5-point Whisper cut-jump search, and MKV embedded track extraction.',
+          cmd: '& ([scriptblock]::Create((irm https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.ps1))) -Edition parde',
+          zip: 'https://github.com/POuRIos/subforge-fa/releases/download/v1.0.0/SubForge-FA-v1.0.0-Parde.zip',
+          skill: 'https://github.com/POuRIos/subforge-fa/releases/download/v1.0.0/subforge-parde-v1.0.0.skill',
         }
       }[ed];
 
-      document.getElementById('recDot').style.background = data.color;
       document.getElementById('recBadge').textContent = lang === 'fa' ? data.badgeFa : data.badgeEn;
       document.getElementById('recTitle').textContent = lang === 'fa' ? data.titleFa : data.titleEn;
       document.getElementById('recDesc').textContent = lang === 'fa' ? data.descFa : data.descEn;
@@ -684,7 +603,6 @@
       flashCopied(e.currentTarget);
     });
 
-    // Live Subtitle Doctor Playground
     const SAMPLE_SRT = `\uFEFF1
 00:00:16,000 --> 00:00:19,500
 مسافر: چه چيزي تو را تنها به اينجا آورده است؟
@@ -768,9 +686,9 @@
       const items = [
         { cls: 'good', txt: hadBom ? (lang === 'fa' ? 'BOM حذف شد ✓' : 'BOM Stripped ✓') : (lang === 'fa' ? 'UTF-8 تمیز ✓' : 'Clean UTF-8 ✓') },
         { cls: 'good', txt: lang === 'fa' ? `اصلاح ي/ك عربی: ${arTotal}` : `Arabic ي/ك fixed: ${arTotal}` },
-        { cls: 'good', txt: lang === 'fa' ? `نیم‌فاصله Virastar: ${zwnjTotal}` : `Virastar ZWNJ: ${zwnjTotal}` },
-        { cls: spkTotal ? 'warn' : 'good', txt: lang === 'fa' ? `پیشوند گوینده حذف‌شده: ${spkTotal}` : `Speaker Prefixes Fixed: ${spkTotal}` },
-        { cls: 'good', txt: lang === 'fa' ? `بسته‌بندی BiDi RTL: ${rtlWrapped} خط` : `BiDi RTL Wrapped: ${rtlWrapped} lines` },
+        { cls: 'good', txt: lang === 'fa' ? `نیم‌فاصله: ${zwnjTotal}` : `ZWNJ fixed: ${zwnjTotal}` },
+        { cls: spkTotal ? 'warn' : 'good', txt: lang === 'fa' ? `حذف نام گوینده: ${spkTotal}` : `Prefixes removed: ${spkTotal}` },
+        { cls: 'good', txt: lang === 'fa' ? `ایزوله‌سازی RTL: ${rtlWrapped} خط` : `BiDi RTL: ${rtlWrapped} lines` },
       ];
       pgStats.innerHTML = items.map(i => `<span class="pill ${i.cls}">${i.txt}</span>`).join('');
 

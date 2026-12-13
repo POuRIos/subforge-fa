@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SubForge FA (Classic Edition) — Pure-Stdlib EN/AR/FR Subtitle Aligner & Chunker.
+SubForge FA (Sade) — Pure-Stdlib EN/AR/FR Subtitle Aligner & Chunker.
 Zero external dependencies (Python 3.10+ standard library only).
 """
 from __future__ import annotations
@@ -139,7 +139,7 @@ def _match_aux(ref: dict[str, Any], aux_cues: list[dict[str, Any]], max_gap_ms: 
     return best_txt
 
 
-def align_classic(
+def align_sade(
     en_path: Path,
     out_dir: Path,
     ar_path: Path | None = None,
@@ -224,7 +224,7 @@ def align_classic(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="SubForge FA Classic — Zero-Dependency EN/AR/FR Aligner")
+    parser = argparse.ArgumentParser(description="SubForge FA (Sade) — Zero-Dependency EN/AR/FR Aligner")
     parser.add_argument("--en", required=True, type=Path, help="Master English .srt")
     parser.add_argument("--ar", type=Path, help="Optional Arabic reference .srt")
     parser.add_argument("--fr", type=Path, help="Optional French reference .srt")
@@ -234,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.en.exists():
         print(f"[FATAL] File not found: {args.en}", file=sys.stderr)
         return 1
-    align_classic(args.en, args.out, ar_path=args.ar, fr_path=args.fr, chunk_size=args.chunk_size)
+    align_sade(args.en, args.out, ar_path=args.ar, fr_path=args.fr, chunk_size=args.chunk_size)
     return 0
 
 

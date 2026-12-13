@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Unified CLI entrypoint for SubForge FA — Studio Edition (Subtitle-Only Studio).
+Unified CLI entrypoint for SubForge FA — Virast (Subtitle-Only Edition).
 Exposes prepare, validate-chunk, status, build, verify, repair, and batch.
-Does NOT require FFmpeg or Whisper.
+Does not require FFmpeg or Whisper.
 """
 from __future__ import annotations
 
@@ -39,23 +39,23 @@ else:
 
 
 _COMMANDS = {
-    "prepare": "Build zero-drop workpack, calibrate AR/FR via FFT, and split <=60-cue chunks",
+    "prepare": "Build workpack, calibrate AR/FR via FFT, and split <=60-cue chunks",
     "validate-chunk": "Validate a single translated chunk in <50ms",
     "status": "Show workpack translation progress & resume point",
     "build": "Assemble 1-to-1 Clean UTF-8 (no BOM) .srt/.vtt/.ass subtitle",
-    "verify": "Run 14-Gate Studio QA & compute Composite Studio Score (0-100)",
-    "repair": "Standalone Subtitle Doctor for existing messy Persian subtitles",
+    "verify": "Run 14-Gate QA & compute quality score (0-100)",
+    "repair": "Standalone repair for existing messy Persian subtitles",
     "batch": "Multi-episode TV series season orchestrator (prepare/status/verify)",
 }
 
 
 def _print_help() -> None:
-    print(f"SubForge FA Studio v{__version__} — Subtitle-Only Studio Localization & 14-Gate QA Engine\n")
-    print("Usage: python studio_cli.py <command> [options]\n")
+    print(f"SubForge FA Virast v{__version__} — Subtitle-Only Persian Localization & 14-Gate QA\n")
+    print("Usage: python virast_cli.py <command> [options]\n")
     print("Commands:")
     for cmd, desc in _COMMANDS.items():
         print(f"  {cmd:<16} {desc}")
-    print("\nRun `python studio_cli.py <command> --help` for command-specific options.")
+    print("\nRun `python virast_cli.py <command> --help` for command-specific options.")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -64,7 +64,7 @@ def main(argv: list[str] | None = None) -> int:
         _print_help()
         return 0
     if args[0] in ("-V", "--version"):
-        print(f"subforge-fa-studio {__version__}")
+        print(f"subforge-virast {__version__}")
         return 0
 
     cmd, rest = args[0], args[1:]

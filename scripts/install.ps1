@@ -1,12 +1,12 @@
-﻿# SubForge FA — Windows PowerShell 1-Line Installer
+﻿# SubForge FA — Windows PowerShell Installer
 # Usage:
 #   irm https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.ps1 | iex
-# Or with custom options:
-#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.ps1))) -Edition studio -Agent antigravity
+# Custom edition / agent:
+#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.ps1))) -Edition virast -Agent antigravity
 
 param(
-    [ValidateSet("classic", "studio", "cinema")]
-    [string]$Edition = "studio",
+    [ValidateSet("sade", "virast", "parde")]
+    [string]$Edition = "virast",
 
     [ValidateSet("antigravity", "claude", "cursor")]
     [string]$Agent = "antigravity",
@@ -17,9 +17,9 @@ param(
 $ErrorActionPreference = "Stop"
 
 $editionMap = @{
-    classic = @{ Title = "Classic"; Folder = "subforge-fa-classic" }
-    studio  = @{ Title = "Studio";  Folder = "subforge-fa-studio" }
-    cinema  = @{ Title = "Cinema";  Folder = "subforge-fa-cinema" }
+    sade   = @{ Title = "Sade";   Folder = "subforge-sade" }
+    virast = @{ Title = "Virast"; Folder = "subforge-virast" }
+    parde  = @{ Title = "Parde";  Folder = "subforge-parde" }
 }
 
 $agentRoots = @{
@@ -47,10 +47,10 @@ Expand-Archive -Path $tmpZip -DestinationPath $destRoot -Force
 Remove-Item -Force $tmpZip -ErrorAction SilentlyContinue
 
 Write-Host ""
-Write-Host "Installed $($meta.Title) edition to: $targetDir" -ForegroundColor Green
-if ($Edition -eq "classic") {
-    Write-Host "Next step: Zero dependencies required! Start translating right away." -ForegroundColor Yellow
-} elseif ($Edition -eq "studio") {
+Write-Host "Installed $($meta.Title) to: $targetDir" -ForegroundColor Green
+if ($Edition -eq "sade") {
+    Write-Host "Next step: Zero dependencies required. Ready to run." -ForegroundColor Yellow
+} elseif ($Edition -eq "virast") {
     Write-Host "Next step: python -m pip install -r `"$targetDir\requirements.txt`"" -ForegroundColor Yellow
 } else {
     Write-Host "Next step: python -m pip install -r `"$targetDir\requirements.txt`"  (plus ffmpeg on PATH)" -ForegroundColor Yellow

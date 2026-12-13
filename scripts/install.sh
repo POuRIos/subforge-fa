@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
-# SubForge FA — macOS / Linux 1-Line Installer
+# SubForge FA — macOS / Linux Installer
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.sh | bash
-#   curl -fsSL https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.sh | bash -s -- studio claude
+#   curl -fsSL https://raw.githubusercontent.com/POuRIos/subforge-fa/main/scripts/install.sh | bash -s -- virast claude
 
 set -euo pipefail
 
-EDITION="${1:-studio}"
+EDITION="${1:-virast}"
 AGENT="${2:-antigravity}"
 VERSION="${3:-1.0.0}"
 
 case "$EDITION" in
-  classic) TITLE="Classic"; FOLDER="subforge-fa-classic" ;;
-  studio)  TITLE="Studio";  FOLDER="subforge-fa-studio" ;;
-  cinema)  TITLE="Cinema";  FOLDER="subforge-fa-cinema" ;;
+  sade)   TITLE="Sade";   FOLDER="subforge-sade" ;;
+  virast) TITLE="Virast"; FOLDER="subforge-virast" ;;
+  parde)  TITLE="Parde";  FOLDER="subforge-parde" ;;
   *)
-    echo "Invalid edition '$EDITION'. Choose: classic | studio | cinema" >&2
+    echo "Invalid edition '$EDITION'. Choose: sade | virast | parde" >&2
     exit 1
     ;;
 esac
@@ -44,10 +44,10 @@ rm -f "$TMP_ZIP"
 
 TARGET_DIR="${DEST_ROOT}/${FOLDER}"
 echo ""
-echo "Installed ${TITLE} edition to: ${TARGET_DIR}"
-if [ "$EDITION" = "classic" ]; then
-  echo "Next step: Zero dependencies required! Start translating right away."
-elif [ "$EDITION" = "studio" ]; then
+echo "Installed ${TITLE} to: ${TARGET_DIR}"
+if [ "$EDITION" = "sade" ]; then
+  echo "Next step: Zero dependencies required. Ready to run."
+elif [ "$EDITION" = "virast" ]; then
   echo "Next step: pip install -r \"${TARGET_DIR}/requirements.txt\""
 else
   echo "Next step: pip install -r \"${TARGET_DIR}/requirements.txt\"  (plus ffmpeg on PATH)"

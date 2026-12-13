@@ -488,12 +488,12 @@ class TestRepairBatchCLIAndPackaging(unittest.TestCase):
 
 
 class TestThreeEditions(unittest.TestCase):
-    def test_26_classic_zero_external_dependencies(self) -> None:
+    def test_26_sade_zero_external_dependencies(self) -> None:
         import ast
 
-        classic_scripts = REPO_ROOT / "editions" / "classic" / "subforge-fa-classic" / "scripts"
+        sade_scripts = REPO_ROOT / "editions" / "sade" / "subforge-sade" / "scripts"
         forbidden_pkgs = {"numpy", "scipy", "charset_normalizer", "chardet", "whisper", "torch", "pysrt"}
-        for py_f in sorted(classic_scripts.glob("*.py")):
+        for py_f in sorted(sade_scripts.glob("*.py")):
             tree = ast.parse(py_f.read_text(encoding="utf-8"))
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):
@@ -502,10 +502,10 @@ class TestThreeEditions(unittest.TestCase):
                 elif isinstance(node, ast.ImportFrom) and node.module:
                     self.assertNotIn(node.module.split(".")[0], forbidden_pkgs, f"External import in {py_f.name}: {node.module}")
 
-    def test_27_classic_end_to_end_pipeline(self) -> None:
+    def test_27_sade_end_to_end_pipeline(self) -> None:
         import subprocess
 
-        classic_scripts = REPO_ROOT / "editions" / "classic" / "subforge-fa-classic" / "scripts"
+        sade_scripts = REPO_ROOT / "editions" / "sade" / "subforge-sade" / "scripts"
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             en_p = tmp / "Movie.en.srt"
@@ -523,23 +523,23 @@ class TestThreeEditions(unittest.TestCase):
             ar_p.write_bytes("1\r\n00:00:05,000 --> 00:00:08,000\r\nتوقّفوا!\r\n".encode("cp1256"))
             fr_p.write_text("1\n00:00:05,000 --> 00:00:08,000\nArrêtez !\n\n2\n00:00:14,000 --> 00:00:16,000\n{\\an8}Où est l'empereur ?\n", encoding="utf-8")
 
-            r1 = subprocess.run([sys.executable, str(classic_scripts / "classic_align.py"), "--en", str(en_p), "--ar", str(ar_p), "--fr", str(fr_p), "--out", str(work)], capture_output=True, text=True)
+            r1 = subprocess.run([sys.executable, str(sade_scripts / "sade_align.py"), "--en", str(en_p), "--ar", str(ar_p), "--fr", str(fr_p), "--out", str(work)], capture_output=True, text=True)
             self.assertEqual(r1.returncode, 0, r1.stderr)
             hardsubs = json.loads((work / "fr_hardsubs.json").read_text(encoding="utf-8"))
             self.assertEqual(len(hardsubs), 1)
 
             # Refusal on missing key
             (work / "translations" / "chunk_01.json").write_text("{}", encoding="utf-8")
-            r_bad = subprocess.run([sys.executable, str(classic_scripts / "classic_build.py"), "--work", str(work), "--out", str(out_fa)], capture_output=True, text=True)
+            r_bad = subprocess.run([sys.executable, str(sade_scripts / "sade_build.py"), "--work", str(work), "--out", str(out_fa)], capture_output=True, text=True)
             self.assertNotEqual(r_bad.returncode, 0)
 
             # Complete translation + build + verify
             (work / "translations" / "chunk_01.json").write_text(json.dumps({"1": "همون‌جا وایسین!"}, ensure_ascii=False), encoding="utf-8")
-            r2 = subprocess.run([sys.executable, str(classic_scripts / "classic_build.py"), "--work", str(work), "--out", str(out_fa)], capture_output=True, text=True)
+            r2 = subprocess.run([sys.executable, str(sade_scripts / "sade_build.py"), "--work", str(work), "--out", str(out_fa)], capture_output=True, text=True)
             self.assertEqual(r2.returncode, 0, r2.stderr)
             self.assertFalse(out_fa.read_bytes().startswith(b"\xef\xbb\xbf"))
 
-            r3 = subprocess.run([sys.executable, str(classic_scripts / "classic_verify.py"), str(out_fa), "--en", str(en_p)], capture_output=True, text=True)
+            r3 = subprocess.run([sys.executable, str(sade_scripts / "sade_verify.py"), str(out_fa), "--en", str(en_p)], capture_output=True, text=True)
             self.assertEqual(r3.returncode, 0, r3.stdout + r3.stderr)
 
     def test_28_package_all_three_editions(self) -> None:
@@ -551,40 +551,40 @@ class TestThreeEditions(unittest.TestCase):
         self.assertEqual(
             names_out,
             {
-                "SubForge-FA-v1.0.0-Classic.zip",
-                "subforge-fa-classic-v1.0.0.skill",
-                "SubForge-FA-v1.0.0-Studio.zip",
-                "subforge-fa-studio-v1.0.0.skill",
-                "SubForge-FA-v1.0.0-Cinema.zip",
-                "subforge-fa-cinema-v1.0.0.skill",
+                "SubForge-FA-v1.0.0-Sade.zip",
+                "subforge-sade-v1.0.0.skill",
+                "SubForge-FA-v1.0.0-Virast.zip",
+                "subforge-virast-v1.0.0.skill",
+                "SubForge-FA-v1.0.0-Parde.zip",
+                "subforge-parde-v1.0.0.skill",
                 "SHA256SUMS.txt",
             },
         )
-        with zipfile.ZipFile(REPO_ROOT / "dist" / "SubForge-FA-v1.0.0-Classic.zip", "r") as zf:
+        with zipfile.ZipFile(REPO_ROOT / "dist" / "SubForge-FA-v1.0.0-Sade.zip", "r") as zf:
             ns = set(zf.namelist())
-            self.assertIn("subforge-fa-classic/SKILL.md", ns)
-            self.assertIn("subforge-fa-classic/scripts/classic_align.py", ns)
+            self.assertIn("subforge-sade/SKILL.md", ns)
+            self.assertIn("subforge-sade/scripts/sade_align.py", ns)
             self.assertFalse(any("sync_audio.py" in x or "srt_utils.py" in x for x in ns))
-        with zipfile.ZipFile(REPO_ROOT / "dist" / "SubForge-FA-v1.0.0-Studio.zip", "r") as zf:
+        with zipfile.ZipFile(REPO_ROOT / "dist" / "SubForge-FA-v1.0.0-Virast.zip", "r") as zf:
             ns = set(zf.namelist())
-            self.assertIn("subforge-fa-studio/SKILL.md", ns)
-            self.assertIn("subforge-fa-studio/scripts/studio_cli.py", ns)
+            self.assertIn("subforge-virast/SKILL.md", ns)
+            self.assertIn("subforge-virast/scripts/virast_cli.py", ns)
             self.assertFalse(any("sync_audio.py" in x for x in ns))
-        with zipfile.ZipFile(REPO_ROOT / "dist" / "SubForge-FA-v1.0.0-Cinema.zip", "r") as zf:
+        with zipfile.ZipFile(REPO_ROOT / "dist" / "SubForge-FA-v1.0.0-Parde.zip", "r") as zf:
             ns = set(zf.namelist())
-            self.assertIn("subforge-fa-cinema/SKILL.md", ns)
-            self.assertIn("subforge-fa-cinema/scripts/sync_audio.py", ns)
-            self.assertIn("subforge-fa-cinema/scripts/subforge_cli.py", ns)
-            self.assertIn("subforge-fa-cinema/requirements-whisper.txt", ns)
+            self.assertIn("subforge-parde/SKILL.md", ns)
+            self.assertIn("subforge-parde/scripts/sync_audio.py", ns)
+            self.assertIn("subforge-parde/scripts/subforge_cli.py", ns)
+            self.assertIn("subforge-parde/requirements-whisper.txt", ns)
 
-    def test_29_extracted_studio_zip_runs_standalone(self) -> None:
+    def test_29_extracted_virast_zip_runs_standalone(self) -> None:
         import subprocess
 
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
-            with zipfile.ZipFile(REPO_ROOT / "dist" / "SubForge-FA-v1.0.0-Studio.zip", "r") as zf:
+            with zipfile.ZipFile(REPO_ROOT / "dist" / "SubForge-FA-v1.0.0-Virast.zip", "r") as zf:
                 zf.extractall(tmp)
-            cli = tmp / "subforge-fa-studio" / "scripts" / "studio_cli.py"
+            cli = tmp / "subforge-virast" / "scripts" / "virast_cli.py"
             self.assertEqual(subprocess.run([sys.executable, str(cli), "--version"], check=False).returncode, 0)
             en_p = tmp / "film.srt"
             en_p.write_text("1\n00:00:05,000 --> 00:00:08,000\nHello world.\n", encoding="utf-8")
@@ -595,14 +595,14 @@ class TestThreeEditions(unittest.TestCase):
             self.assertEqual(subprocess.run([sys.executable, str(cli), "build", "--workpack", str(wp), "--out", str(out_fa)], capture_output=True).returncode, 0)
             self.assertEqual(subprocess.run([sys.executable, str(cli), "verify", str(out_fa), "--workpack", str(wp)], capture_output=True).returncode, 0)
 
-    def test_30_extracted_cinema_zip_runs_standalone(self) -> None:
+    def test_30_extracted_parde_zip_runs_standalone(self) -> None:
         import subprocess
 
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
-            with zipfile.ZipFile(REPO_ROOT / "dist" / "SubForge-FA-v1.0.0-Cinema.zip", "r") as zf:
+            with zipfile.ZipFile(REPO_ROOT / "dist" / "SubForge-FA-v1.0.0-Parde.zip", "r") as zf:
                 zf.extractall(tmp)
-            cli = tmp / "subforge-fa-cinema" / "scripts" / "subforge_cli.py"
+            cli = tmp / "subforge-parde" / "scripts" / "subforge_cli.py"
             self.assertEqual(subprocess.run([sys.executable, str(cli), "--version"], check=False).returncode, 0)
             en_p = tmp / "film.srt"
             en_p.write_text("1\n00:00:05,000 --> 00:00:08,000\nHello cinema.\n", encoding="utf-8")

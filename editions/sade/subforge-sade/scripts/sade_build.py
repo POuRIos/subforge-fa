@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SubForge FA (Classic Edition) — Pure-Stdlib 1-to-1 Persian SRT Builder.
+SubForge FA (Sade) — Pure-Stdlib 1-to-1 Persian SRT Builder.
 Zero external dependencies. Enforces completeness lock, clean UTF-8 without BOM,
 Persian ی/ک normalization, and player-safe BiDi RTL formatting.
 """
@@ -47,7 +47,7 @@ def _format_line(line: str, pos_tag: str = "", italic: bool = False) -> str:
     return wrapped
 
 
-def build_classic(work_dir: Path, out_path: Path | None = None) -> dict[str, Any]:
+def build_sade(work_dir: Path, out_path: Path | None = None) -> dict[str, Any]:
     master = json.loads((work_dir / "master.json").read_text(encoding="utf-8"))
     if out_path is None:
         en_p = Path(master["master_en_path"])
@@ -95,12 +95,12 @@ def build_classic(work_dir: Path, out_path: Path | None = None) -> dict[str, Any
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="SubForge FA Classic — Zero-Dependency 1-to-1 SRT Builder")
-    parser.add_argument("--work", required=True, type=Path, help="Work directory from classic_align.py")
+    parser = argparse.ArgumentParser(description="SubForge FA (Sade) — Zero-Dependency 1-to-1 SRT Builder")
+    parser.add_argument("--work", required=True, type=Path, help="Work directory from sade_align.py")
     parser.add_argument("--out", type=Path, help="Optional explicit output .fa.srt path")
     args = parser.parse_args(argv)
     try:
-        build_classic(args.work, out_path=args.out)
+        build_sade(args.work, out_path=args.out)
         return 0
     except Exception as exc:
         print(str(exc), file=sys.stderr)

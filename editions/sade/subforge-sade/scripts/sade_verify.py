@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SubForge FA (Classic Edition) — Pure-Stdlib 6-Gate Fast SRT Verifier.
+SubForge FA (Sade) — Pure-Stdlib 6-Gate Fast SRT Verifier.
 Zero external dependencies. Checks:
   1. Clean UTF-8 without BOM / mid-file control garbage
   2. Sequential 1..N numbering, valid SRT timestamps, start < end, no blank lines
@@ -37,7 +37,7 @@ def _to_ms(h: str, m: str, s: str, ms: str) -> int | None:
     return ((int(h) * 3600) + (mi * 60) + sc) * 1000 + int(ms)
 
 
-def verify_classic(fa_path: Path, en_path: Path | None = None) -> dict[str, Any]:
+def verify_sade(fa_path: Path, en_path: Path | None = None) -> dict[str, Any]:
     if not en_path and fa_path.name.lower().endswith(".fa.srt"):
         cand = fa_path.with_name(fa_path.name[:-7] + ".srt")
         if cand.exists():
@@ -116,7 +116,7 @@ def verify_classic(fa_path: Path, en_path: Path | None = None) -> dict[str, Any]
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="SubForge FA Classic — 6-Gate Fast SRT Verifier")
+    parser = argparse.ArgumentParser(description="SubForge FA (Sade) — 6-Gate Fast SRT Verifier")
     parser.add_argument("target", type=Path, help="Path to .fa.srt or directory")
     parser.add_argument("--en", type=Path, help="Optional English master .srt")
     args = parser.parse_args(argv)
@@ -126,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     ok = True
     for f in files:
-        res = verify_classic(f, en_path=args.en)
+        res = verify_sade(f, en_path=args.en)
         print(json.dumps(res, ensure_ascii=False, indent=2))
         if not res["passed"]:
             ok = False
