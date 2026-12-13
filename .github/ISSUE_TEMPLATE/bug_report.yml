@@ -1,0 +1,26 @@
+name: Bug Report
+description: Report a bug in SubForge FA scripts, QA gates, or skill instructions
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: Clear summary of what happened vs what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps / Command to reproduce
+      placeholder: |
+        subforge prepare --en ...
+        subforge verify ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Windows 11 / Ubuntu 24.04, Python 3.13, FFmpeg 7.x"

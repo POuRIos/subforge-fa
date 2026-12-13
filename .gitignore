@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Testing & QA
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Workpacks & local subtitle artifacts
+*_workpack/
+*.fa.srt
+*.fa.vtt
+*.fa.ass
+qa_review.md
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

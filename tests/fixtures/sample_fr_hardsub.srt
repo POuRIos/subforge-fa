@@ -1,0 +1,12 @@
+1
+00:00:07,000 --> 00:00:10,000
+On fume l'Item 9 maintenant, Marcus.
+
+2
+00:00:19,000 --> 00:00:22,500
+- Tu as appelé Elena ?
+- Oui !
+
+3
+00:00:27,000 --> 00:00:29,500
+{\an8}Seigneur, où est le palais ?

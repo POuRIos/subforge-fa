@@ -1,0 +1,42 @@
+{
+  "title": "Movie or Series Title",
+  "year": "2026",
+  "edition": "BluRay / WEB-DL / Unrated",
+  "genre": "Action Comedy / Thriller / Drama",
+  "register_profile": "colloquial_natural",
+  "profanity_level": "uncensored_authentic",
+  "glossary": {
+    "Character One": {
+      "fa": "نام قفل‌شده فارسی",
+      "aliases": ["نام کوتاه"],
+      "forbidden": ["املای غلط"],
+      "notes": "Keep consistent vowel spelling across all chunks and episodes"
+    }
+  },
+  "characters": [
+    {
+      "name_en": "Lead Character",
+      "name_fa": "نام فارسی",
+      "role": "Protagonist",
+      "voice_style": "Fast, sarcastic, street colloquial; uses تو with friends"
+    }
+  ],
+  "pronoun_matrix": [
+    {
+      "from": "Lead",
+      "to": "Close Friend",
+      "address": "تو",
+      "note": "Never switch to شما unless mocking"
+    },
+    {
+      "from": "Junior Officer",
+      "to": "Captain",
+      "address": "شما",
+      "note": "Respectful hierarchy"
+    }
+  ],
+  "rules_override": [
+    "Radio/TV announcements keep natural broadcast cadence",
+    "Never insert bracketed [...] or parenthetical (...) translator explanations"
+  ]
+}

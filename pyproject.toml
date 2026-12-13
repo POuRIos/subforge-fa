@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subforge-fa"
+version = "1.0.0"
+description = "Studio-grade Persian (Farsi) subtitle localization AI agent skill, dual-engine acoustic sync, Virastar typography, and 14-gate QA engine."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "POuRIos"}
+]
+keywords = ["persian", "farsi", "subtitles", "srt", "localization", "rtl", "bidi", "whisper", "ffmpeg", "ai-agent-skill"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Persian",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "charset-normalizer>=3.0",
+]
+
+[project.optional-dependencies]
+whisper = [
+  "openai-whisper>=20231117",
+]
+
+[project.urls]
+Homepage = "https://github.com/POuRIos/subforge-fa"
+Repository = "https://github.com/POuRIos/subforge-fa"
+Issues = "https://github.com/POuRIos/subforge-fa/issues"
+Changelog = "https://github.com/POuRIos/subforge-fa/blob/main/CHANGELOG.md"
+
+[project.scripts]
+subforge = "subforge_fa.subforge_cli:main"
+
+[tool.setuptools]
+package-dir = {"subforge_fa" = "skills/persian-subtitle-translator/scripts"}
+packages = ["subforge_fa"]
